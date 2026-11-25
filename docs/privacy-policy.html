@@ -167,7 +167,7 @@
     <div class="policy-container">
 
         <h1>Privacy Policy</h1>
-        <p class="policy-date">Last updated: November 5, 2026</p>
+        <p class="policy-date">Last updated: November 25, 2026</p>
 
         <div class="policy-toc">
             <h3>Contents</h3>
@@ -229,6 +229,11 @@
                     <td>Puzzle progress</td>
                     <td>Tracking your puzzle rating and streaks</td>
                     <td>DataStore Preferences</td>
+                </tr>
+                <tr>
+                    <td>Games imported by username and your weak-spots report</td>
+                    <td>Building «Your weak spots» from your recent games. Stored only on your device; if you ask the coach to explain it, a summary is sent to the AI as described in section 3, without being stored</td>
+                    <td>Local database (Room)</td>
                 </tr>
             </tbody>
         </table>
@@ -308,6 +313,7 @@
             <li>Facts the app computes from that position (material, checks, attacked and defended pieces)</li>
             <li>The messages you type in the coach chat, if you use it (please do not write personal information there)</li>
             <li>Your configured ELO level (for adjusting explanation complexity)</li>
+            <li>For <strong>«Your weak spots»</strong>, if you ask the coach to explain your report: statistics of your recent games (how many errors of each kind), a few example positions (FEN) with the move played and the best move, and your training plan. No usernames, opponent names, dates or game headers are sent</li>
         </ul>
         <p><strong>No personal information is ever sent to AI providers.</strong> Only chess positions and game data are transmitted. Your API key is sent as an authentication header but is never shared with us.</p>
 
@@ -366,6 +372,14 @@
             <li>We do not store these lookups. The position is kept in memory only, to avoid asking twice for the same one.</li>
         </ul>
 
+        <h3>Importing your games by username (Lichess and Chess.com)</h3>
+        <p>In <strong>«Your weak spots»</strong> you can bring your recent games from Lichess or Chess.com by typing your username. No login or password is needed: the app reads the public game archives of that username.</p>
+        <ul>
+            <li><strong>What is sent:</strong> the username you type, straight from your device to the public API of <a href='https://lichess.org/privacy' target='_blank' rel='noopener noreferrer'>Lichess</a> or <a href='https://www.chess.com/legal/privacy' target='_blank' rel='noopener noreferrer'>Chess.com</a>. As with any web request, they also see your IP address.</li>
+            <li><strong>Where it stays:</strong> the username and the imported games are kept only on your device. They are not stored on our servers or synced to your account. Usernames, opponent names, dates and game headers are never sent to the AI; the coach only receives the positions and moves involved when you ask it, as described in section 3.</li>
+            <li><strong>Removing them:</strong> «Remove» next to the username deletes those games from your device at any time.</li>
+            <li><strong>Your linked Lichess account:</strong> if the username you type is the one of the Lichess account you connected, the games come in through that connection instead (with your Lichess token), are saved and synced like your other online games, and are not removed with «Remove».</li>
+        </ul>
         <p>For details on how Lichess handles your data, see the <a href='https://lichess.org/privacy' target='_blank' rel='noopener noreferrer'>Lichess Privacy Policy</a>.</p>
 
         <!-- 5. Data Storage -->
@@ -393,6 +407,7 @@
             <li>The push notification identifier stored in our backend and handed to Firebase Cloud Messaging (Google) on Android or Apple Push Notification service on iOS only to deliver the notifications you switched on (section 2)</li>
             <li>Purchase tokens sent to Google Play Developer API for server-side verification (only when you buy credits)</li>
             <li>Game data exchanged with Lichess during <strong>online play</strong> (optional feature, requires your Lichess OAuth login), and the chess position of the exercise sent to the <strong>Lichess tablebase</strong> when you ask for a hint in the Endgame Lab (no account, no identifiers)</li>
+            <li>The username you type to import your games, sent to the public API of Lichess or Chess.com only when you ask for it; the games stay on your device (section 4)</li>
         </ul>
         <p>The app contains <strong>no ads, no advertising identifiers and no cross-app trackers</strong>. The only third-party SDK that collects data is Google's Firebase (Analytics, Crashlytics, Remote Config and, on Android, Cloud Messaging), described in section 2. <strong>We never sell your data</strong>, and we only transfer it to the providers listed above so they can operate the feature you asked for on our behalf.</p>
 

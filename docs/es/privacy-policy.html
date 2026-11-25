@@ -166,7 +166,7 @@
     <div class="policy-container">
 
         <h1>Política de Privacidad</h1>
-        <p class="policy-date">Última actualización: 5 de noviembre de 2026</p>
+        <p class="policy-date">Última actualización: 25 de noviembre de 2026</p>
 
         <div class="policy-toc">
             <h3>Contenido</h3>
@@ -228,6 +228,11 @@
                     <td>Progreso de puzzles</td>
                     <td>Seguimiento de tu rating de puzzles y rachas</td>
                     <td>DataStore Preferences</td>
+                </tr>
+                <tr>
+                    <td>Partidas importadas por nombre de usuario y tu informe de puntos débiles</td>
+                    <td>Construir «Tus puntos débiles» con tus partidas recientes. Se guardan solo en tu dispositivo; si pides al coach que lo explique, se envía un resumen a la IA como se describe en la sección 3, sin guardarlo</td>
+                    <td>Base de datos local (Room)</td>
                 </tr>
             </tbody>
         </table>
@@ -307,6 +312,7 @@
             <li>Hechos que la app calcula a partir de esa posición (material, jaques, piezas atacadas y defendidas)</li>
             <li>Los mensajes que escribes en el chat del coach, si lo usas (por favor, no escribas datos personales en él)</li>
             <li>Tu nivel ELO configurado (para ajustar la complejidad de la explicación)</li>
+            <li>Para <strong>«Tus puntos débiles»</strong>, si pides al coach que explique tu informe: estadísticas de tus partidas recientes (cuántos errores de cada tipo), unas pocas posiciones de ejemplo (FEN) con la jugada hecha y la mejor, y tu plan de entrenamiento. No se envían nombres de usuario, nombres de rivales, fechas ni cabeceras de las partidas</li>
         </ul>
         <p><strong>Nunca se envía información personal a los proveedores de IA.</strong> Solo se transmiten posiciones de ajedrez y datos del juego. Tu clave API se envía como cabecera de autenticación pero nunca se comparte con nosotros.</p>
 
@@ -365,6 +371,14 @@
             <li>No guardamos estás consultas. La posición se mantiene solo en memoria, para no preguntar dos veces por la misma.</li>
         </ul>
 
+        <h3>Importar tus partidas por nombre de usuario (Lichess y Chess.com)</h3>
+        <p>En <strong>«Tus puntos débiles»</strong> puedes traer tus partidas recientes de Lichess o Chess.com escribiendo tu nombre de usuario. No hace falta iniciar sesión ni contraseña: la app lee el archivo público de partidas de ese usuario.</p>
+        <ul>
+            <li><strong>Qué se envía:</strong> el nombre de usuario que escribes, directamente desde tu dispositivo a la API pública de <a href='https://lichess.org/privacy' target='_blank' rel='noopener noreferrer'>Lichess</a> o <a href='https://www.chess.com/legal/privacy' target='_blank' rel='noopener noreferrer'>Chess.com</a>. Como en cualquier petición web, ven también tu dirección IP.</li>
+            <li><strong>Dónde se queda:</strong> el nombre de usuario y las partidas importadas se guardan solo en tu dispositivo. No se guardan en nuestros servidores ni se sincronizan con tu cuenta. Los nombres de usuario, de los rivales, las fechas y las cabeceras de las partidas nunca se envían a la IA; el coach solo recibe las posiciones y jugadas implicadas cuando se lo pides, como se describe en la sección 3.</li>
+            <li><strong>Quitarlas:</strong> «Quitar» junto al nombre de usuario borra esas partidas de tu dispositivo en cualquier momento.</li>
+            <li><strong>Tu cuenta de Lichess conectada:</strong> si el nombre que escribes es el de la cuenta de Lichess que conectaste, las partidas entran por esa conexión (con tu token de Lichess), se guardan y sincronizan como tus otras partidas online y no se borran con «Quitar».</li>
+        </ul>
         <p>Para más información sobre como Lichess maneja tus datos, consulta la <a href='https://lichess.org/privacy' target='_blank' rel='noopener noreferrer'>Política de Privacidad de Lichess</a>.</p>
 
         <!-- 5. Data Storage -->
@@ -392,6 +406,7 @@
             <li>El identificador de notificaciones push, guardado en nuestro backend y entregado a Firebase Cloud Messaging (Google) en Android o a Apple Push Notification service en iOS solo para hacerte llegar los avisos que hayas activado (sección 2)</li>
             <li>Tokens de compra enviados a la API Google Play Developer para verificación en el servidor (solo cuando compras créditos)</li>
             <li>Datos de partida intercambiados con Lichess durante el <strong>juego en línea</strong> (función opcional, requiere tu login OAuth de Lichess), y la posición de ajedrez del ejercicio enviada a la <strong>tablebase de Lichess</strong> cuando pides una pista en el Laboratorio de finales (sin cuenta y sin identificadores)</li>
+            <li>El nombre de usuario que escribes para importar tus partidas, enviado a la API pública de Lichess o Chess.com solo cuando lo pides; las partidas se quedan en tu dispositivo (sección 4)</li>
         </ul>
         <p>La aplicación <strong>no contiene anuncios, ni identificadores de publicidad, ni rastreadores entre apps</strong>. El único SDK de terceros que recoge datos es Firebase de Google (Analytics, Crashlytics, Remote Config y, en Android, Cloud Messaging), descrito en la sección 2. <strong>Nunca vendemos tus datos</strong>, y solo los transferimos a los proveedores listados arriba para que operen en nuestro nombre la función que has pedido.</p>
 
