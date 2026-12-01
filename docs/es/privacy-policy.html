@@ -166,7 +166,7 @@
     <div class="policy-container">
 
         <h1>Política de Privacidad</h1>
-        <p class="policy-date">Última actualización: 25 de noviembre de 2026</p>
+        <p class="policy-date">Última actualización: 1 de diciembre de 2026</p>
 
         <div class="policy-toc">
             <h3>Contenido</h3>
@@ -273,6 +273,7 @@
             <li>El email de tu cuenta de Google o Apple (solo como identificador, nunca compartido con terceros)</li>
             <li>Saldo de créditos, llamadas gratis consumidas e historial de compras (para prevención de fraude y soporte de reembolsos)</li>
             <li>Un registro de uso (timestamp, tipo de análisis, contadores de tokens, coste) para facturación y detección de abuso — NO contiene la posición de ajedrez en si</li>
+            <li>El texto de los informes de tu juego que pidas (Modo A), durante un máximo de 90 días, para que si la app se cierra antes de recibirlo lo tengas sin pagar otra vez</li>
             <li>Un hash identificador del dispositivo usado exclusivamente para evitar farmeo de llamadas gratis vía reinstalaciones</li>
         </ul>
         <p>Los proveedores de IA usados por el backend son <strong>OpenAI</strong> (principal, Estados Unidos), <strong>DeepSeek</strong> (primer respaldo, si OpenAI no está disponible) y <strong>Google Gemini</strong> (segundo respaldo).</p>
@@ -280,12 +281,12 @@
         <div class="alert alert-info" style="margin-top: var(--space-4); margin-bottom: var(--space-4);">
             <span class="alert-icon">&#9432;</span>
             <div>
-                <p><strong>Aviso de residencia de datos:</strong> OpenAI procesa las peticiones en Estados Unidos. DeepSeek, que solo se usa cuando OpenAI no está disponible, es una empresa china y procesa las peticiones en servidores ubicados en la República Popular China. El backend solo envía datos de ajedrez (posición FEN, historial de movimientos en PGN, evaluación de Stockfish, hechos calculados a partir de la posición, ELO del coach) y, si usas el chat del coach, el texto que escribes en él. Tu email NUNCA se incluye en la petición al proveedor de IA — el backend lo usa solo internamente para consultar tu saldo de créditos. Si prefieres evitar DeepSeek por completo, usa el Modo B (tu propia clave API) con cualquier otro proveedor. Tenemos además un interruptor administrativo que nos permite sacar a DeepSeek de la cadena en cualquier momento; en ese caso, lo que OpenAI no pueda atender pasa directamente a Gemini.</p>
+                <p><strong>Aviso de residencia de datos:</strong> OpenAI procesa las peticiones en Estados Unidos. DeepSeek, que solo se usa cuando OpenAI no está disponible, es una empresa china y procesa las peticiones en servidores ubicados en la República Popular China. El backend solo envía datos de ajedrez (posición FEN, historial de movimientos en PGN, evaluación de Stockfish, hechos calculados a partir de la posición, recuentos calculados de tus partidas para el informe de tu juego, ELO del coach) y, si usas el chat del coach, el texto que escribes en él. Tu email NUNCA se incluye en la petición al proveedor de IA — el backend lo usa solo internamente para consultar tu saldo de créditos. Si prefieres evitar DeepSeek por completo, usa el Modo B (tu propia clave API) con cualquier otro proveedor. Tenemos además un interruptor administrativo que nos permite sacar a DeepSeek de la cadena en cualquier momento; en ese caso, lo que OpenAI no pueda atender pasa directamente a Gemini.</p>
             </div>
         </div>
 
         <h3>Modo B — Trae tu propia clave (BYOK)</h3>
-        <p>Si tienes tu propia clave API de un proveedor compatible, puedes configurarla en Ajustes y la app llamara al proveedor <strong>directamente desde tu dispositivo</strong>, evitando completamente nuestro backend. Este modo no requiere cuenta de Google, no consume créditos y no pasa por ninguno de nuestros servidores.</p>
+        <p>Si tienes tu propia clave API de un proveedor compatible, puedes configurarla en Ajustes y la app llamara al proveedor <strong>directamente desde tu dispositivo</strong>, evitando completamente nuestro backend. Este modo no requiere cuenta de Google, no consume créditos y no pasa por ninguno de nuestros servidores. La única excepción es el informe de tu juego, que usa siempre el Modo A.</p>
 
         <h3>Proveedores BYOK compatibles:</h3>
         <ul>
@@ -312,7 +313,7 @@
             <li>Hechos que la app calcula a partir de esa posición (material, jaques, piezas atacadas y defendidas)</li>
             <li>Los mensajes que escribes en el chat del coach, si lo usas (por favor, no escribas datos personales en él)</li>
             <li>Tu nivel ELO configurado (para ajustar la complejidad de la explicación)</li>
-            <li>Para <strong>«Tus puntos débiles»</strong>, si pides al coach que explique tu informe: estadísticas de tus partidas recientes (cuántos errores de cada tipo), unas pocas posiciones de ejemplo (FEN) con la jugada hecha y la mejor, y tu plan de entrenamiento. No se envían nombres de usuario, nombres de rivales, fechas ni cabeceras de las partidas</li>
+            <li>Para <strong>«Tu juego, por tu coach»</strong>, si pides ese informe: recuentos que la app calcula de tus partidas recientes (resultados, aperturas que juegas, errores de cada tipo, finales a los que llegas) escritos como frases, y los pasos de tu camino de entrenamiento. No se envían posiciones, jugadas, nombres de usuario, nombres de rivales ni cabeceras de las partidas. Este informe va siempre por nuestro backend y solo a OpenAI, también si usas tu propia clave</li>
         </ul>
         <p><strong>Nunca se envía información personal a los proveedores de IA.</strong> Solo se transmiten posiciones de ajedrez y datos del juego. Tu clave API se envía como cabecera de autenticación pero nunca se comparte con nosotros.</p>
 
@@ -375,7 +376,7 @@
         <p>En <strong>«Tus puntos débiles»</strong> puedes traer tus partidas recientes de Lichess o Chess.com escribiendo tu nombre de usuario. No hace falta iniciar sesión ni contraseña: la app lee el archivo público de partidas de ese usuario.</p>
         <ul>
             <li><strong>Qué se envía:</strong> el nombre de usuario que escribes, directamente desde tu dispositivo a la API pública de <a href='https://lichess.org/privacy' target='_blank' rel='noopener noreferrer'>Lichess</a> o <a href='https://www.chess.com/legal/privacy' target='_blank' rel='noopener noreferrer'>Chess.com</a>. Como en cualquier petición web, ven también tu dirección IP.</li>
-            <li><strong>Dónde se queda:</strong> el nombre de usuario y las partidas importadas se guardan solo en tu dispositivo. No se guardan en nuestros servidores ni se sincronizan con tu cuenta. Los nombres de usuario, de los rivales, las fechas y las cabeceras de las partidas nunca se envían a la IA; el coach solo recibe las posiciones y jugadas implicadas cuando se lo pides, como se describe en la sección 3.</li>
+            <li><strong>Dónde se queda:</strong> el nombre de usuario y las partidas importadas se guardan solo en tu dispositivo. No se guardan en nuestros servidores ni se sincronizan con tu cuenta. Los nombres de usuario, de los rivales, las fechas y las cabeceras de las partidas nunca se envían a la IA; el coach solo recibe las posiciones y jugadas implicadas, o los recuentos del informe de tu juego, cuando se lo pides, como se describe en la sección 3.</li>
             <li><strong>Quitarlas:</strong> «Quitar» junto al nombre de usuario borra esas partidas de tu dispositivo en cualquier momento.</li>
             <li><strong>Tu cuenta de Lichess conectada:</strong> si el nombre que escribes es el de la cuenta de Lichess que conectaste, las partidas entran por esa conexión (con tu token de Lichess), se guardan y sincronizan como tus otras partidas online y no se borran con «Quitar».</li>
         </ul>

@@ -167,7 +167,7 @@
     <div class="policy-container">
 
         <h1>Privacy Policy</h1>
-        <p class="policy-date">Last updated: November 25, 2026</p>
+        <p class="policy-date">Last updated: December 1, 2026</p>
 
         <div class="policy-toc">
             <h3>Contents</h3>
@@ -274,6 +274,7 @@
             <li>Your Google or Apple account email (identifier only, never shared with third parties)</li>
             <li>Credit balance, free calls consumed, and purchase history (for fraud prevention and refund support)</li>
             <li>A usage log (timestamp, analysis type, token counts, cost) for billing and abuse detection — does NOT contain the chess position itself</li>
+            <li>The text of the reports on your play you ask for (Mode A), for up to 90 days, so that if the app closes before it arrives you get it without paying again</li>
             <li>A device identifier hash used exclusively to prevent free-call farming via reinstalls</li>
         </ul>
         <p>The AI providers used by the backend are <strong>OpenAI</strong> (primary, United States), <strong>DeepSeek</strong> (first fallback, if OpenAI is unavailable) and <strong>Google Gemini</strong> (second fallback).</p>
@@ -281,12 +282,12 @@
         <div class="alert alert-info" style="margin-top: var(--space-4); margin-bottom: var(--space-4);">
             <span class="alert-icon">&#9432;</span>
             <div>
-                <p><strong>Data residency notice:</strong> OpenAI processes requests in the United States. DeepSeek, used only when OpenAI is unavailable, is a Chinese company and processes requests on servers located in the People's Republic of China. The backend only sends chess data (FEN position, move history in PGN, Stockfish evaluation, facts computed from the position, coach ELO) and, if you use the coach chat, the text you type there. Your email is NEVER included in the AI provider request — the backend uses it only internally to look up your credit balance. If you prefer to avoid DeepSeek entirely, use Mode B (your own API key) with any other provider. An administrative switch also lets us take DeepSeek out of the chain at any moment, in which case requests OpenAI cannot serve go straight to Gemini.</p>
+                <p><strong>Data residency notice:</strong> OpenAI processes requests in the United States. DeepSeek, used only when OpenAI is unavailable, is a Chinese company and processes requests on servers located in the People's Republic of China. The backend only sends chess data (FEN position, move history in PGN, Stockfish evaluation, facts computed from the position, counts computed from your games for the report on your play, coach ELO) and, if you use the coach chat, the text you type there. Your email is NEVER included in the AI provider request — the backend uses it only internally to look up your credit balance. If you prefer to avoid DeepSeek entirely, use Mode B (your own API key) with any other provider. An administrative switch also lets us take DeepSeek out of the chain at any moment, in which case requests OpenAI cannot serve go straight to Gemini.</p>
             </div>
         </div>
 
         <h3>Mode B — Bring Your Own Key (BYOK)</h3>
-        <p>If you have your own API key from a supported AI provider, you can configure it in Settings and the app will call the provider <strong>directly from your device</strong>, completely bypassing our backend. This mode does not require a Google account, does not consume credits, and does not involve any of our servers.</p>
+        <p>If you have your own API key from a supported AI provider, you can configure it in Settings and the app will call the provider <strong>directly from your device</strong>, completely bypassing our backend. This mode does not require a Google account, does not consume credits, and does not involve any of our servers. The one exception is the report on your play, which always uses Mode A.</p>
 
         <h3>Supported BYOK providers:</h3>
         <ul>
@@ -313,7 +314,7 @@
             <li>Facts the app computes from that position (material, checks, attacked and defended pieces)</li>
             <li>The messages you type in the coach chat, if you use it (please do not write personal information there)</li>
             <li>Your configured ELO level (for adjusting explanation complexity)</li>
-            <li>For <strong>«Your weak spots»</strong>, if you ask the coach to explain your report: statistics of your recent games (how many errors of each kind), a few example positions (FEN) with the move played and the best move, and your training plan. No usernames, opponent names, dates or game headers are sent</li>
+            <li>For <strong>«Your play, by your coach»</strong>, if you ask for that report: counts the app works out from your recent games (results, openings you play, errors of each kind, endgames you reach) written as sentences, and the steps of your training path. No positions, moves, usernames, opponent names or game headers are sent. This report always goes through our backend and only to OpenAI, also if you use your own key</li>
         </ul>
         <p><strong>No personal information is ever sent to AI providers.</strong> Only chess positions and game data are transmitted. Your API key is sent as an authentication header but is never shared with us.</p>
 
@@ -376,7 +377,7 @@
         <p>In <strong>«Your weak spots»</strong> you can bring your recent games from Lichess or Chess.com by typing your username. No login or password is needed: the app reads the public game archives of that username.</p>
         <ul>
             <li><strong>What is sent:</strong> the username you type, straight from your device to the public API of <a href='https://lichess.org/privacy' target='_blank' rel='noopener noreferrer'>Lichess</a> or <a href='https://www.chess.com/legal/privacy' target='_blank' rel='noopener noreferrer'>Chess.com</a>. As with any web request, they also see your IP address.</li>
-            <li><strong>Where it stays:</strong> the username and the imported games are kept only on your device. They are not stored on our servers or synced to your account. Usernames, opponent names, dates and game headers are never sent to the AI; the coach only receives the positions and moves involved when you ask it, as described in section 3.</li>
+            <li><strong>Where it stays:</strong> the username and the imported games are kept only on your device. They are not stored on our servers or synced to your account. Usernames, opponent names, dates and game headers are never sent to the AI; the coach only receives the positions and moves involved, or the counts of the report on your play, when you ask it, as described in section 3.</li>
             <li><strong>Removing them:</strong> «Remove» next to the username deletes those games from your device at any time.</li>
             <li><strong>Your linked Lichess account:</strong> if the username you type is the one of the Lichess account you connected, the games come in through that connection instead (with your Lichess token), are saved and synced like your other online games, and are not removed with «Remove».</li>
         </ul>
