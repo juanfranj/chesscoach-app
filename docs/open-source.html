@@ -82,7 +82,7 @@
 <body>
     <main class="policy-container">
         <h1>Open Source &amp; Corresponding Source</h1>
-        <p class="policy-date">Chess Coach · last updated 2026-07-21</p>
+        <p class="policy-date">Chess Coach · last updated 2026-12-23</p>
 
         <p>Chess Coach is built on open-source software. This page provides the required
         attribution for the components we use and, for the <strong>GPLv3-licensed chess
@@ -93,9 +93,8 @@
 
         <div class="callout">
             <p style="margin-bottom:0"><strong>How to get the source.</strong> For each
-            GPL engine below we give the exact upstream version tag plus the complete build
-            instructions we used to produce the binary shipped in the app. Together these
-            constitute the Corresponding Source. This page is kept available for as long as
+            GPL engine below we give the exact upstream version (tag or commit) and, for the
+            engines we compile ourselves, the complete build instructions we used. This page is kept available for as long as
             Chess Coach distributes the corresponding binary. If any upstream link is
             unavailable, contact us (see the bottom of this page) and we will provide the
             source directly.</p>
@@ -103,17 +102,49 @@
 
         <h2>1. GPLv3 engines shipped on Android (on-device)</h2>
 
-        <h3>Stockfish 18 — GPL-3.0-or-later</h3>
-        <p>The Android app bundles the <strong>official, unmodified</strong> Stockfish 18
-        binary for <code>arm64-v8a</code> (release tag <code>sf_18</code>), placed at
-        <code>app/src/main/jniLibs/arm64-v8a/libstockfish.so</code>. Because it is the
-        official release binary with no modifications, its Corresponding Source is the
-        upstream source at the same tag:</p>
+        <h3>Stockfish, development build of 7 March 2026 — GPL-3.0-or-later</h3>
+        <p>The Android app bundles a Stockfish binary for <code>arm64-v8a</code> and
+        <code>armeabi-v7a</code>, placed at
+        <code>app/src/main/jniLibs/&lt;abi&gt;/libstockfish.so</code>. It is <strong>not an
+        official release</strong>: it is a development build made between Stockfish 18 and
+        Stockfish 19, and it identifies itself as <code>Stockfish 260307</code>. We have not
+        modified it. Its Corresponding Source is the upstream source at this commit:</p>
         <ul>
-            <li>Source (tag <code>sf_18</code>): <a href="https://github.com/official-stockfish/Stockfish/tree/sf_18">github.com/official-stockfish/Stockfish/tree/sf_18</a></li>
-            <li>Release &amp; binary asset (<code>stockfish-android-armv8.tar</code>): <a href="https://github.com/official-stockfish/Stockfish/releases/tag/sf_18">github.com/official-stockfish/Stockfish/releases/tag/sf_18</a></li>
+            <li>Source (commit <code>b3a810a1c4</code>, 7 March 2026): <a href="https://github.com/official-stockfish/Stockfish/tree/b3a810a1c4201059bb97f6917df3276c03167a50">github.com/official-stockfish/Stockfish/tree/b3a810a1c4</a></li>
+            <li>Embedded evaluation networks: <code>nn-9a0cc2a62c52.nnue</code> and <code>nn-47fc8b7fff06.nnue</code>, which the source downloads when it is built (<code>make net</code>).</li>
+            <li>How to check it: the <code>bench</code> command of the <code>arm64-v8a</code> binary searches 2288704 nodes, the signature declared by that commit. The <code>armeabi-v7a</code> one was identified only by its version string and embedded networks.</li>
+            <li>Build: we did not compile this binary ourselves. The build scripts are the <code>Makefile</code> in the <code>src</code> directory of that commit (<code>COMP=ndk</code>, <code>ARCH=armv8</code> or <code>ARCH=armv7-neon</code>).</li>
         </ul>
         <p>Copyright © The Stockfish developers (see the <code>AUTHORS</code> file in the source).</p>
+
+        <h3>Fairy-Stockfish 14.0.1 — GPL-3.0-or-later</h3>
+        <p>The beginner rivals run on a <strong>Fairy-Stockfish binary that we cross-compile
+        ourselves</strong> for <code>arm64-v8a</code> and <code>armeabi-v7a</code>, placed at
+        <code>app/src/main/jniLibs/&lt;abi&gt;/libfairystockfish.so</code>. It uses the classical
+        evaluation, with no embedded network.</p>
+        <ul>
+            <li>Source (tag <code>fairy_sf_14_0_1_xq</code>, commit <code>433d4115a3</code>): <a href="https://github.com/fairy-stockfish/Fairy-Stockfish/tree/433d4115a31ebcf0d9c0e4238b12915b70a0b7c1">github.com/fairy-stockfish/Fairy-Stockfish/tree/433d4115a3</a></li>
+            <li>Toolchain: Android NDK <code>27.3.13750724</code>, API level 26.</li>
+        </ul>
+        <p>Exact build steps. The only change to the source is in its <code>Makefile</code>: a
+        compiler flag that clang 17 removed.</p>
+        <pre><code>git clone https://github.com/fairy-stockfish/Fairy-Stockfish.git
+cd Fairy-Stockfish &amp;&amp; git checkout fairy_sf_14_0_1_xq &amp;&amp; cd src
+perl -pi -e 's{^\t\tCXXFLAGS \+= -fexperimental-new-pass-manager$}{\t\t# removed in clang 17}' Makefile
+
+# arm64-v8a (16 KB page alignment for Android 15+)
+make -j4 build ARCH=armv8 COMP=ndk KERNEL=Linux OS=Android \
+     CXX=aarch64-linux-android26-clang++ STRIP=llvm-strip \
+     EXTRALDFLAGS="-Wl,-z,max-page-size=16384"
+make strip STRIP=llvm-strip   # → arm64-v8a/libfairystockfish.so
+
+# armeabi-v7a
+make objclean
+make -j4 build ARCH=armv7-neon COMP=ndk KERNEL=Linux OS=Android \
+     CXX=armv7a-linux-androideabi26-clang++ STRIP=llvm-strip
+make strip STRIP=llvm-strip   # → armeabi-v7a/libfairystockfish.so</code></pre>
+        <p>Copyright © Fabian Fichter and the Fairy-Stockfish and Stockfish developers (see the
+        <code>AUTHORS</code> file in the source).</p>
 
         <h3>Leela Chess Zero (lc0) v0.31.2 — GPL-3.0-or-later</h3>
         <p>The "human-like bots" (Maia) run on an <strong>lc0 binary that we cross-compile
@@ -157,16 +188,15 @@ llvm-strip arm64-v8a/lc0   # → liblc0.so</code></pre>
         <a href="https://github.com/OpenMathLib/OpenBLAS/blob/v0.3.27/LICENSE">BSD-3-Clause</a>).</p>
 
         <h3>Maia networks (weights) — data</h3>
-        <p>The nine Maia strength networks (<code>maia-1100 … maia-1900</code>) are shipped
+        <p>The eight Maia strength networks (<code>maia-1100 … maia-1800</code>) are shipped
         as <strong>data</strong> (neural-network weights loaded by lc0 at runtime), not as
         executable code. They originate from the Maia Chess project:
         <a href="https://github.com/CSSLab/maia-chess">github.com/CSSLab/maia-chess</a>
         (CSSLab, University of Toronto). Maia-1 networks are distributed under GPL-3.0.</p>
 
         <h2>2. iOS build</h2>
-        <p>The iOS app does <strong>not</strong> ship any GPL binary on-device. Stockfish
-        runs <strong>server-side</strong> (accessed over the network, which is not
-        "conveying" under the GPLv3); on-device play and analysis use
+        <p>The iOS app does <strong>not</strong> ship any GPL binary. Play and analysis run
+        on the device with
         <strong>Caissa</strong> (MIT), and the human-like play uses a clean-room
         <strong>ONNX Runtime</strong> (MIT) with MIT-licensed models. Section 6 therefore
         does not apply to the iOS build; only attribution applies (section 3 below).</p>
