@@ -1,4 +1,5 @@
 """Checks the puzzle files written by tools/export_puzzles.py: python3 -m unittest tests/test_export.py"""
+import datetime
 import json
 import os
 import unittest
@@ -23,12 +24,19 @@ class ExportTest(unittest.TestCase):
                 self.assertTrue(band <= rating < band + 200 or (band == 2400 and rating >= 2400))
                 self.assertEqual(len(moves.split()) % 2, 0)  # opponent's move, then the player's answers
 
-    def test_daily_has_366_puzzles_none_in_the_bands(self):
-        daily = load('daily.json')['puzzles']
-        self.assertEqual(len(daily), 366)
-        self.assertTrue(all(1000 <= p[3] < 1600 for p in daily))
+    def test_daily_has_one_puzzle_per_day_none_in_the_bands(self):
         band_ids = {p[0] for b in BANDS for p in load(f'band-{b:04d}.json')['puzzles']}
-        self.assertFalse(band_ids & {p[0] for p in daily})
+        for year, days in ((2026, 365), (2027, 365), (2028, 366)):
+            daily = load(f'daily-{year}.json')['puzzles']
+            self.assertEqual(len(daily), days)
+            self.assertEqual(len({p[0] for p in daily}), days)
+            self.assertTrue(all(1200 <= p[3] <= 1600 and len(p[2].split()) % 2 == 0 for p in daily))
+            self.assertFalse(band_ids & {p[0] for p in daily})
+
+    def test_daily_is_exported_for_the_next_months(self):
+        """Red = add a year to YEARS in tools/export_puzzles.py and run it, before the page runs out of puzzles."""
+        ahead = datetime.date.today() + datetime.timedelta(days=90)
+        self.assertTrue(os.path.exists(os.path.join(DATA, f'daily-{ahead.year}.json')))
 
     def test_band_files_stay_small(self):
         for band in BANDS:

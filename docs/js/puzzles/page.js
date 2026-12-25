@@ -5,14 +5,15 @@ import { Chess } from '../vendor/chess.js';
 import { createBoard } from '../board/board.js';
 import { loadJSON, saveJSON } from '../common/store.js';
 import { updateRating, bandFor } from './rating.js';
+import { localDate, sharedDate, puzzleOf } from './daily.js';
 import { startPuzzle, tryMove, hint, pickNext } from './trainer.js';
 import { LANG, t, themeNames, softHint, sanForSpeech } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
-// The day is the UTC day everywhere (index of the daily puzzle, "today" counts and its label),
-// so everybody gets the same puzzle and the label never disagrees with it.
-const DAY = Math.floor(Date.now() / 86_400_000);
-const TODAY = new Date(DAY * 86_400_000).toISOString().slice(0, 10);
+// The day is the visitor's local one everywhere (the puzzle, the "today" counts and the label), as in the app.
+const TODAY = localDate(new Date());
+// The day of the link a friend shared; null without one.
+const SHARED = sharedDate(location.search, new Date());
 const CTA_EVERY = 5;
 
 const count0 = (n) => (Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0);
@@ -25,8 +26,10 @@ const progress = {
     dailyDone: saved.dailyDone === TODAY ? TODAY : null,
 };
 const bands = new Map();
-let mode = 'train';
+let mode = SHARED ? 'daily' : 'train';
+let dailyDate = SHARED || TODAY; // back to today's once the shared one has its result
 let puzzle = null;
+let openedByLink = SHARED !== null; // its puzzle loads even if today's is already done
 let gen = 0;          // bumped on every new puzzle or mode: stale timers and loops check it and stop
 let counted = false;
 let hintUsed = false;
@@ -53,7 +56,7 @@ function renderStatus() {
     $('pz-rating').textContent = String(progress.rating);
     $('pz-solved').textContent = String(Number(progress.today.solved));
     $('pz-failed').textContent = String(Number(progress.today.failed));
-    $('pz-cta').hidden = progress.today.solved === 0 || progress.today.solved % CTA_EVERY !== 0;
+    $('pz-cta').hidden = !SHARED && (progress.today.solved === 0 || progress.today.solved % CTA_EVERY !== 0);
 }
 
 function count(success) {
@@ -62,7 +65,12 @@ function count(success) {
     if (mode === 'train' && !hintUsed) progress.rating = updateRating(progress.rating, puzzle.rating, success);
     progress.today[success ? 'solved' : 'failed'] += 1;
     if (!progress.seen.includes(puzzle.id)) progress.seen.push(puzzle.id);
-    if (mode === 'daily') progress.dailyDone = TODAY;
+    if (mode === 'daily') {
+        if (dailyDate === TODAY) progress.dailyDone = TODAY;
+        // It has its result: from here on the tab offers today's again, and the link cannot count it twice.
+        openedByLink = false;
+        dailyDate = TODAY;
+    }
     save();
     renderStatus();
 }
@@ -75,7 +83,7 @@ function setButtons() {
 }
 
 function dailyLabel() {
-    return t.dailyTitle(new Date(DAY * 86_400_000).toLocaleDateString(LANG === 'es' ? 'es' : 'en-GB',
+    return t.dailyTitle(new Date(`${dailyDate}T00:00:00Z`).toLocaleDateString(LANG === 'es' ? 'es' : 'en-GB',
         { day: 'numeric', month: 'long', timeZone: 'UTC' }));
 }
 
@@ -215,12 +223,13 @@ async function next() {
     const g = ++gen;
     try {
         if (mode === 'daily') {
-            if (progress.dailyDone === TODAY) { showDailyDone(); return; }
-            const res = await fetch('/data/puzzles/daily.json');
+            if (!openedByLink && progress.dailyDone === TODAY) { showDailyDone(); return; }
+            const date = dailyDate;
+            const res = await fetch(`/data/puzzles/daily-${date.slice(0, 4)}.json`);
             if (!res.ok) throw new Error(res.status);
             const daily = await res.json();
             if (g !== gen) return;
-            show(daily.puzzles[DAY % daily.puzzles.length]);
+            show(puzzleOf(daily, date));
             return;
         }
         const band = await loadBand(progress.rating);
@@ -258,6 +267,8 @@ tabs.forEach((tab, i) => tab.addEventListener('keydown', (e) => {
     other.click();
 }));
 
+// The friend may read another language: the switch keeps the shared puzzle.
+if (SHARED) document.querySelectorAll('[data-lang-link]').forEach((a) => { a.search = location.search; });
 renderStatus();
 say(t.loading);
-next();
+setMode(mode);
