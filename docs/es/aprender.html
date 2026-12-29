@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guías de ajedrez: aperturas, táctica y finales | Chess Coach</title>
+    <meta name="description" content="Ocho guías cortas para jugar mejor al ajedrez: de las primeras reglas a las aperturas, las estructuras de peones, los finales y el cálculo.">
+    <link rel="canonical" href="https://chesscoach-app.com/es/aprender.html">
+    <link rel="alternate" hreflang="en" href="https://chesscoach-app.com/learn.html">
+    <link rel="alternate" hreflang="es" href="https://chesscoach-app.com/es/aprender.html">
+    <link rel="alternate" hreflang="x-default" href="https://chesscoach-app.com/learn.html">
+    <meta property="og:site_name" content="Chess Coach">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Guías de ajedrez: aperturas, táctica y finales | Chess Coach">
+    <meta property="og:description" content="Ocho guías cortas para jugar mejor al ajedrez: de las primeras reglas a las aperturas, las estructuras de peones, los finales y el cálculo.">
+    <meta property="og:url" content="https://chesscoach-app.com/es/aprender.html">
+    <meta property="og:image" content="https://chesscoach-app.com/images/og-card-v2.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Guías de ajedrez: aperturas, táctica y finales | Chess Coach">
+    <meta name="twitter:description" content="Ocho guías cortas para jugar mejor al ajedrez: de las primeras reglas a las aperturas, las estructuras de peones, los finales y el cálculo.">
+    <meta name="twitter:image" content="https://chesscoach-app.com/images/og-card-v2.jpg">
+    <meta property="og:locale:alternate" content="en_GB">
+    <meta name="apple-itunes-app" content="app-id=6790447113">
+    <meta name="theme-color" content="#081022">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Lato:wght@400;700&amp;family=JetBrains+Mono:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/webp" href="../images/app/icon.webp">
+    <link rel="apple-touch-icon" href="../app_icon_chesscoach.png">
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/utilities.css">
+    <link rel="stylesheet" href="../css/landing.css">
+    <link rel="stylesheet" href="../css/guide.css">
+
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/nav.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+
+<header class="site-nav">
+    <a href="./" class="site-nav-logo" aria-label="Chess Coach, portada">
+        <img src="../images/app/icon.webp" alt="" width="30" height="30">
+        <span class="brand-name"><span class="brand-chess">Chess</span> <span class="brand-coach">Coach</span></span>
+    </a>
+    <nav class="site-nav-links" aria-label="Principal">
+        <a href="jugar-al-ajedrez-contra-la-maquina.html">Jugar</a>
+        <a href="puzzles-de-ajedrez.html">Puzles</a>
+        <a href="aprender.html" aria-current="page">Aprender</a>
+        <a href="app-de-ajedrez.html">La app</a>
+    </nav>
+    <div class="site-nav-end">
+        <a href="app-de-ajedrez.html" class="site-nav-cta" data-ios="https://apps.apple.com/app/apple-store/id6790447113?pt=129140502&amp;ct=web_learn_es_nav&amp;mt=8" data-android="https://play.google.com/store/apps/details?id=com.app.cheescoach&amp;referrer=utm_source%3Dchesscoach-app.com%26utm_medium%3Dwebsite%26utm_campaign%3Dweb_learn_es%26utm_content%3Dnav">Descargar</a>
+        <div class="lang-toggle" role="group" aria-label="Idioma"><a href="../learn.html" hreflang="en" lang="en" data-lang-link="en">EN</a><a href="aprender.html" hreflang="es" lang="es" data-lang-link="es" class="active" aria-current="page">ES</a></div>
+        <!-- <details> so that the menu opens without JavaScript; js/nav.js only adds Escape and closing. -->
+        <details class="site-menu">
+            <summary aria-label="Menú">
+                <svg class="site-menu-open" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <svg class="site-menu-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+            </summary>
+            <nav class="site-menu-panel" aria-label="Menú">
+                <ul class="site-menu-main">
+                    <li><a href="jugar-al-ajedrez-contra-la-maquina.html"><span>Jugar</span> <small>5 rivales</small></a></li>
+                    <li><a href="puzzles-de-ajedrez.html"><span>Puzles</span> <small>a tu nivel</small></a></li>
+                    <li><a href="puzle-del-dia.html"><span>Puzle del día</span> <small data-today></small></a></li>
+                    <li><a href="aprender.html" aria-current="page"><span>Aprender</span> <small>8 guías</small></a></li>
+                    <li><a href="app-de-ajedrez.html"><span>La app</span></a></li>
+                </ul>
+                <ul class="site-menu-more">
+                    <li><a href="ayuda.html">Ayuda</a></li>
+                    <li><a href="novedades.html">Novedades</a></li>
+                    <li><a href="quienes-somos.html">Quiénes somos</a></li>
+                    <li><a href="https://www.instagram.com/chesscoachapp/" target="_blank" rel="noopener">Instagram</a></li>
+                </ul>
+                <div class="site-menu-foot">
+                    <div class="lang-links" role="group" aria-label="Idioma"><a href="../learn.html" hreflang="en" lang="en" data-lang-link="en">English</a><a href="aprender.html" hreflang="es" lang="es" data-lang-link="es" class="active" aria-current="page">Español</a></div>
+                    <a href="app-de-ajedrez.html" class="site-menu-cta" data-ios="https://apps.apple.com/app/apple-store/id6790447113?pt=129140502&amp;ct=web_learn_es_nav&amp;mt=8" data-android="https://play.google.com/store/apps/details?id=com.app.cheescoach&amp;referrer=utm_source%3Dchesscoach-app.com%26utm_medium%3Dwebsite%26utm_campaign%3Dweb_learn_es%26utm_content%3Dnav">Descargar la app</a>
+                </div>
+            </nav>
+        </details>
+    </div>
+</header>
+
+
+<main id="content" class="page-wrap page-stack">
+    <header class="page-head">
+        <h1>Guías para jugar mejor al ajedrez</h1>
+        <p class="page-lede">Ocho guías cortas, de las primeras reglas a los finales. Lee una, y luego practícala en una partida.</p>
+    </header>
+
+    <a class="guide-first" href="aprender-ajedrez-desde-cero.html">
+        <span class="guide-pic"><svg class="mini-board" viewBox="0 0 400 400" aria-hidden="true"><path class="dark" d="M50 0h50v50h-50zM150 0h50v50h-50zM250 0h50v50h-50zM350 0h50v50h-50zM0 50h50v50h-50zM100 50h50v50h-50zM200 50h50v50h-50zM300 50h50v50h-50zM50 100h50v50h-50zM150 100h50v50h-50zM250 100h50v50h-50zM350 100h50v50h-50zM0 150h50v50h-50zM100 150h50v50h-50zM200 150h50v50h-50zM300 150h50v50h-50zM50 200h50v50h-50zM150 200h50v50h-50zM250 200h50v50h-50zM350 200h50v50h-50zM0 250h50v50h-50zM100 250h50v50h-50zM200 250h50v50h-50zM300 250h50v50h-50zM50 300h50v50h-50zM150 300h50v50h-50zM250 300h50v50h-50zM350 300h50v50h-50zM0 350h50v50h-50zM100 350h50v50h-50zM200 350h50v50h-50zM300 350h50v50h-50z"/><use href="/images/pieces/staunty.svg#p-br" x="0" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bn" x="50" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bb" x="100" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bq" x="150" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bk" x="200" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bb" x="250" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bn" x="300" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-br" x="350" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="0" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="50" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="100" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="150" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="200" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="250" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="300" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="350" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="0" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="50" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="100" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="150" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="200" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="250" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="300" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="350" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wr" x="0" y="350" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wn" x="50" y="350" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wb" x="100" y="350" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wq" x="150" y="350" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wk" x="200" y="350" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wb" x="250" y="350" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wn" x="300" y="350" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wr" x="350" y="350" width="50" height="50"/></svg></span>
+        <span><em>Si empiezas ahora</em><strong>Aprender ajedrez desde cero</strong><span>Cómo se mueven las piezas, el jaque, el mate y qué hacer después. Cinco cursos en la app, y el primero es gratis.</span></span>
+    </a>
+
+    <section>
+        <h2>Por fase de la partida</h2>
+        <div class="guide-grid">
+            <a class="page-card guide-card" href="entrenador-de-aperturas.html">
+                <span class="guide-pic"><svg class="mini-board" viewBox="0 0 400 400" aria-hidden="true"><path class="dark" d="M50 0h50v50h-50zM150 0h50v50h-50zM250 0h50v50h-50zM350 0h50v50h-50zM0 50h50v50h-50zM100 50h50v50h-50zM200 50h50v50h-50zM300 50h50v50h-50zM50 100h50v50h-50zM150 100h50v50h-50zM250 100h50v50h-50zM350 100h50v50h-50zM0 150h50v50h-50zM100 150h50v50h-50zM200 150h50v50h-50zM300 150h50v50h-50zM50 200h50v50h-50zM150 200h50v50h-50zM250 200h50v50h-50zM350 200h50v50h-50zM0 250h50v50h-50zM100 250h50v50h-50zM200 250h50v50h-50zM300 250h50v50h-50zM50 300h50v50h-50zM150 300h50v50h-50zM250 300h50v50h-50zM350 300h50v50h-50zM0 350h50v50h-50zM100 350h50v50h-50zM200 350h50v50h-50zM300 350h50v50h-50z"/><path class="last" d="M250 0h50v50h-50z"/><path class="last" d="M100 150h50v50h-50z"/><use href="/images/pieces/staunty.svg#p-br" x="0" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bb" x="100" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bq" x="150" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bk" x="200" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bn" x="300" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-br" x="350" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="0" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="50" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="100" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="150" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="250" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="300" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="350" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bn" x="100" y="100" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bb" x="100" y="150" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="200" y="150" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wb" x="100" y="200" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="200" y="200" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wn" x="250" y="250" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="0" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="50" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="100" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="150" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="250" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="300" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="350" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wr" x="0" y="350" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wn" x="50" y="350" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wb" x="100" y="350" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wq" x="150" y="350" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wk" x="200" y="350" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wr" x="350" y="350" width="50" height="50"/></svg></span>
+                <span><strong>Aperturas</strong><span>Aprende tu repertorio con repasos y juégalo de verdad.</span></span>
+            </a>
+            <a class="page-card guide-card" href="estructuras-de-peones.html">
+                <span class="guide-pic"><svg class="mini-board" viewBox="0 0 400 400" aria-hidden="true"><path class="dark" d="M50 0h50v50h-50zM150 0h50v50h-50zM250 0h50v50h-50zM350 0h50v50h-50zM0 50h50v50h-50zM100 50h50v50h-50zM200 50h50v50h-50zM300 50h50v50h-50zM50 100h50v50h-50zM150 100h50v50h-50zM250 100h50v50h-50zM350 100h50v50h-50zM0 150h50v50h-50zM100 150h50v50h-50zM200 150h50v50h-50zM300 150h50v50h-50zM50 200h50v50h-50zM150 200h50v50h-50zM250 200h50v50h-50zM350 200h50v50h-50zM0 250h50v50h-50zM100 250h50v50h-50zM200 250h50v50h-50zM300 250h50v50h-50zM50 300h50v50h-50zM150 300h50v50h-50zM250 300h50v50h-50zM350 300h50v50h-50zM0 350h50v50h-50zM100 350h50v50h-50zM200 350h50v50h-50zM300 350h50v50h-50z"/><path class="last" d="M150 200h50v50h-50z"/><use href="/images/pieces/staunty.svg#p-bk" x="300" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="0" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="50" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="250" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="300" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="350" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="200" y="100" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="150" y="200" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="0" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="50" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="250" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="300" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="350" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wk" x="300" y="350" width="50" height="50"/></svg></span>
+                <span><strong>Estructuras de peones</strong><span>Las 25 que deciden el medio juego y el plan de cada una.</span></span>
+            </a>
+            <a class="page-card guide-card" href="finales-de-ajedrez.html">
+                <span class="guide-pic"><svg class="mini-board" viewBox="0 0 400 400" aria-hidden="true"><path class="dark" d="M50 0h50v50h-50zM150 0h50v50h-50zM250 0h50v50h-50zM350 0h50v50h-50zM0 50h50v50h-50zM100 50h50v50h-50zM200 50h50v50h-50zM300 50h50v50h-50zM50 100h50v50h-50zM150 100h50v50h-50zM250 100h50v50h-50zM350 100h50v50h-50zM0 150h50v50h-50zM100 150h50v50h-50zM200 150h50v50h-50zM300 150h50v50h-50zM50 200h50v50h-50zM150 200h50v50h-50zM250 200h50v50h-50zM350 200h50v50h-50zM0 250h50v50h-50zM100 250h50v50h-50zM200 250h50v50h-50zM300 250h50v50h-50zM50 300h50v50h-50zM150 300h50v50h-50zM250 300h50v50h-50zM350 300h50v50h-50zM0 350h50v50h-50zM100 350h50v50h-50zM200 350h50v50h-50zM300 350h50v50h-50z"/><use href="/images/pieces/staunty.svg#p-wk" x="50" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bk" x="150" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="50" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-br" x="0" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wr" x="100" y="350" width="50" height="50"/></svg></span>
+                <span><strong>Finales que hay que saber</strong><span>Los 100 básicos: cuáles se ganan y cuáles son tablas.</span></span>
+            </a>
+        </div>
+    </section>
+
+    <section>
+        <h2>Entrenar y corregir errores</h2>
+        <div class="guide-grid">
+            <a class="page-card guide-card" href="como-calcular-en-ajedrez.html">
+                <span class="guide-pic"><svg class="mini-board" viewBox="0 0 400 400" aria-hidden="true"><path class="dark" d="M50 0h50v50h-50zM150 0h50v50h-50zM250 0h50v50h-50zM350 0h50v50h-50zM0 50h50v50h-50zM100 50h50v50h-50zM200 50h50v50h-50zM300 50h50v50h-50zM50 100h50v50h-50zM150 100h50v50h-50zM250 100h50v50h-50zM350 100h50v50h-50zM0 150h50v50h-50zM100 150h50v50h-50zM200 150h50v50h-50zM300 150h50v50h-50zM50 200h50v50h-50zM150 200h50v50h-50zM250 200h50v50h-50zM350 200h50v50h-50zM0 250h50v50h-50zM100 250h50v50h-50zM200 250h50v50h-50zM300 250h50v50h-50zM50 300h50v50h-50zM150 300h50v50h-50zM250 300h50v50h-50zM350 300h50v50h-50zM0 350h50v50h-50zM100 350h50v50h-50zM200 350h50v50h-50zM300 350h50v50h-50z"/><use href="/images/pieces/staunty.svg#p-wr" x="50" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bk" x="350" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-br" x="300" y="100" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="350" y="100" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bn" x="150" y="150" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="200" y="150" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wq" x="250" y="150" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bq" x="150" y="200" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="300" y="200" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="100" y="250" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="250" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="300" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="350" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wk" x="300" y="350" width="50" height="50"/></svg></span>
+                <span><strong>Cómo calcular</strong><span>Un método para mirar jugadas sin perderte.</span></span>
+            </a>
+            <a class="page-card guide-card" href="metodo-pajaro-carpintero.html">
+                <span class="guide-pic"><svg class="mini-board" viewBox="0 0 400 400" aria-hidden="true"><path class="dark" d="M50 0h50v50h-50zM150 0h50v50h-50zM250 0h50v50h-50zM350 0h50v50h-50zM0 50h50v50h-50zM100 50h50v50h-50zM200 50h50v50h-50zM300 50h50v50h-50zM50 100h50v50h-50zM150 100h50v50h-50zM250 100h50v50h-50zM350 100h50v50h-50zM0 150h50v50h-50zM100 150h50v50h-50zM200 150h50v50h-50zM300 150h50v50h-50zM50 200h50v50h-50zM150 200h50v50h-50zM250 200h50v50h-50zM350 200h50v50h-50zM0 250h50v50h-50zM100 250h50v50h-50zM200 250h50v50h-50zM300 250h50v50h-50zM50 300h50v50h-50zM150 300h50v50h-50zM250 300h50v50h-50zM350 300h50v50h-50zM0 350h50v50h-50zM100 350h50v50h-50zM200 350h50v50h-50zM300 350h50v50h-50z"/><use href="/images/pieces/staunty.svg#p-br" x="50" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bq" x="150" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-br" x="250" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bk" x="300" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="100" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bb" x="200" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="250" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="300" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="350" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="0" y="100" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bn" x="250" y="100" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="50" y="150" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="150" y="150" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wn" x="200" y="150" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wq" x="0" y="200" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="200" y="200" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bb" x="300" y="200" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="100" y="250" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="150" y="250" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wb" x="200" y="250" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="300" y="250" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="0" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="50" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="250" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wb" x="300" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="350" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wr" x="0" y="350" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wr" x="250" y="350" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wk" x="300" y="350" width="50" height="50"/></svg></span>
+                <span><strong>El pájaro carpintero</strong><span>El mismo set de puzles, más rápido en cada ciclo.</span></span>
+            </a>
+            <a class="page-card guide-card" href="analizar-partidas-de-ajedrez.html">
+                <span class="guide-pic"><svg class="mini-board" viewBox="0 0 400 400" aria-hidden="true"><path class="dark" d="M50 0h50v50h-50zM150 0h50v50h-50zM250 0h50v50h-50zM350 0h50v50h-50zM0 50h50v50h-50zM100 50h50v50h-50zM200 50h50v50h-50zM300 50h50v50h-50zM50 100h50v50h-50zM150 100h50v50h-50zM250 100h50v50h-50zM350 100h50v50h-50zM0 150h50v50h-50zM100 150h50v50h-50zM200 150h50v50h-50zM300 150h50v50h-50zM50 200h50v50h-50zM150 200h50v50h-50zM250 200h50v50h-50zM350 200h50v50h-50zM0 250h50v50h-50zM100 250h50v50h-50zM200 250h50v50h-50zM300 250h50v50h-50zM50 300h50v50h-50zM150 300h50v50h-50zM250 300h50v50h-50zM350 300h50v50h-50zM0 350h50v50h-50zM100 350h50v50h-50zM200 350h50v50h-50zM300 350h50v50h-50z"/><path class="last" d="M250 100h50v50h-50z"/><path class="wrong" d="M150 150h50v50h-50z"/><use href="/images/pieces/staunty.svg#p-br" x="0" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bb" x="100" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bq" x="150" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bk" x="200" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bb" x="250" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-br" x="350" y="0" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="0" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="50" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="100" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="250" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="300" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="350" y="50" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bn" x="100" y="100" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bn" x="150" y="150" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-bp" x="200" y="150" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wn" x="300" y="150" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wb" x="100" y="200" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="0" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="50" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="100" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="150" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="250" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="300" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wp" x="350" y="300" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wr" x="0" y="350" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wn" x="50" y="350" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wb" x="100" y="350" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wq" x="150" y="350" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wk" x="200" y="350" width="50" height="50"/><use href="/images/pieces/staunty.svg#p-wr" x="350" y="350" width="50" height="50"/></svg></span>
+                <span><strong>Analizar tus partidas</strong><span>Qué falló y por qué, explicado con palabras.</span></span>
+            </a>
+            <a class="page-card guide-card" href="jugar-contra-bots-de-ajedrez.html">
+                <span class="guide-pic"><span class="guide-rivals"><img src="../media/rivals/bot_beto.webp" alt="" width="58" height="58" loading="lazy"><img src="../media/rivals/bot_lola.webp" alt="" width="58" height="58" loading="lazy"><img src="../media/rivals/bot_judit.webp" alt="" width="58" height="58" loading="lazy"><img src="../media/rivals/bot_hugo.webp" alt="" width="58" height="58" loading="lazy"></span></span>
+                <span><strong>Jugar contra bots</strong><span>Veinte rivales, de principiante a gran maestro.</span></span>
+            </a>
+        </div>
+    </section>
+
+    <section class="page-card page-cta">
+        <div><h2>Practica ahora, sin cuenta</h2><p>Una partida contra uno de cinco rivales o unos puzles a tu nivel.</p></div>
+        <div class="page-buttons"><a class="page-btn primary" href="jugar-al-ajedrez-contra-la-maquina.html">Jugar ahora</a><a class="page-btn" href="puzzles-de-ajedrez.html">Hacer puzles</a></div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer-cols">
+        <div>
+            <h2>Jugar y resolver</h2>
+            <ul>
+                <li><a href="jugar-al-ajedrez-contra-la-maquina.html">Contra la máquina</a></li>
+                <li><a href="puzzles-de-ajedrez.html">Puzles</a></li>
+                <li><a href="puzle-del-dia.html">Puzle del día</a></li>
+            </ul>
+        </div>
+        <div>
+            <h2>Aprender</h2>
+            <ul>
+                <li><a href="aprender-ajedrez-desde-cero.html">Desde cero</a></li>
+                <li><a href="analizar-partidas-de-ajedrez.html">Analizar partidas</a></li>
+                <li><a href="entrenador-de-aperturas.html">Aperturas</a></li>
+                <li><a href="estructuras-de-peones.html">Estructuras de peones</a></li>
+                <li><a href="finales-de-ajedrez.html">Finales</a></li>
+                <li><a href="como-calcular-en-ajedrez.html">Cómo calcular</a></li>
+                <li><a href="metodo-pajaro-carpintero.html">Pájaro carpintero</a></li>
+                <li><a href="jugar-contra-bots-de-ajedrez.html">Bots de ajedrez</a></li>
+            </ul>
+        </div>
+        <div>
+            <h2>La app</h2>
+            <ul>
+                <li><a href="app-de-ajedrez.html">Qué hace y descargar</a></li>
+                <li><a href="novedades.html">Novedades</a></li>
+                <li><a href="api-setup.html">Configurar tu IA</a></li>
+                <li><a href="../open-source.html">Código abierto</a></li>
+                <li><a href="https://play.google.com/store/apps/details?id=com.app.cheescoach&amp;showAllReviews=true" target="_blank" rel="noopener">Opinar en Google Play</a></li>
+                <li><a href="https://apps.apple.com/app/id6790447113?action=write-review" target="_blank" rel="noopener">Opinar en la App Store</a></li>
+            </ul>
+        </div>
+        <div>
+            <h2>Chess Coach</h2>
+            <ul>
+                <li><a href="ayuda.html">Ayuda</a></li>
+                <li><a href="quienes-somos.html">Quiénes somos</a></li>
+                <li><a href="https://www.instagram.com/chesscoachapp/" target="_blank" rel="noopener">Instagram</a></li>
+                <li><a href="privacy-policy.html">Privacidad</a></li>
+                <li><a href="terms.html">Términos</a></li>
+                <li><a href="hu-chess-rules.html">Normas de HU Chess</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="site-footer-end">
+        <span>&copy; 2026 Chess Coach</span>
+        <span><span>Hecho por</span> JuanfranDevs</span>
+    </div>
+</footer>
+
+
+<script type="module" src="/js/nav.js"></script>
+<script>document.querySelectorAll("[data-lang-link]").forEach(function(a){var k=function(){try{localStorage.setItem("cheescoach-lang",a.getAttribute("data-lang-link"))}catch(e){}};a.addEventListener("click",k);a.addEventListener("auxclick",k)});</script>
+</body>
+</html>

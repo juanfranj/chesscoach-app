@@ -160,6 +160,40 @@ META = {
                'Veinte bots de ajedrez con nivel y estilo, de principiante a gran maestro, incluidos bots Maia '
                'que juegan como personas. Gratis y sin conexión en iPhone y Android.'),
     },
+    'learn': {
+        'slug': {'es': 'aprender'},
+        'en': ('Chess guides: openings, tactics and endgames | Chess Coach',
+               'Eight short guides to play better chess: from the first rules to openings, pawn structures, endgames, '
+               'calculation and how to go over your own games.'),
+        'es': ('Guías de ajedrez: aperturas, táctica y finales | Chess Coach',
+               'Ocho guías cortas para jugar mejor al ajedrez: de las primeras reglas a las aperturas, las '
+               'estructuras de peones, los finales y el cálculo.'),
+    },
+    'help': {
+        'slug': {'es': 'ayuda'},
+        'en': ('Help: Premium, credits, accounts and games | Chess Coach',
+               'Answers to the questions we get most: a purchase that does not show up, credits for the coach, moving '
+               'to another phone and using the app offline.'),
+        'es': ('Ayuda: Premium, créditos, cuenta y partidas | Chess Coach',
+               'Las dudas que más nos llegan: una compra que no aparece, los créditos del coach, cambiar de móvil y '
+               'usar la app sin conexión.'),
+    },
+    'whats-new': {
+        'slug': {'es': 'novedades'},
+        'en': ("What's new in the app, version by version | Chess Coach",
+               'What each version of Chess Coach brings to iPhone, iPad and Android, newest first.'),
+        'es': ('Novedades de la app, versión a versión | Chess Coach',
+               'Lo que trae cada versión de Chess Coach para iPhone, iPad y Android, de la más nueva a la más antigua.'),
+    },
+    'about': {
+        'slug': {'es': 'quienes-somos'},
+        'en': ('About us: who makes Chess Coach and how | Chess Coach',
+               'Chess Coach is made by JuanfranDevs. The engine finds the move, the coach explains it in plain words, '
+               'and there are no ads.'),
+        'es': ('Quiénes somos: quién hace Chess Coach y cómo | Chess Coach',
+               'Chess Coach la hace JuanfranDevs. El motor encuentra la jugada, el coach te la explica con palabras y no '
+               'hay anuncios.'),
+    },
     'learn-chess': {
         'slug': {'es': 'aprender-ajedrez-desde-cero'},
         'en': ('Learn chess from scratch: a step-by-step course app | Chess Coach',
@@ -458,7 +492,7 @@ def tag_play_links(text, page, lang):
 NAV = [
     ('play', 'play-chess-against-computer.html', ['play']),
     ('puzzles', 'chess-puzzles.html', ['puzzles', 'daily']),
-    ('learn', 'learn-chess.html', ['learn-chess', 'ai-chess-coach', 'chess-opening-trainer', 'chess-pawn-structures',
+    ('learn', 'learn.html', ['learn', 'learn-chess', 'ai-chess-coach', 'chess-opening-trainer', 'chess-pawn-structures',
                                    'essential-chess-endgames', 'how-to-calculate-in-chess', 'woodpecker-method',
                                    'chess-bots']),
     ('app', 'chess-coach-app.html', ['app']),
@@ -526,6 +560,37 @@ def rating(lang):
             f'<strong>{stars}</strong> <span>{text}</span></p>')
 
 
+def board_svg(fen, last='', wrong=''):
+    """A small picture of a position, drawn when the site is built: {{BOARD:fen|e2,e4|d5}} in a page. Decorative."""
+    rows = fen.split('/')
+    if len(rows) != 8:
+        raise ValueError(f'FEN with {len(rows)} rows: {fen}')
+
+    def square(name, css):
+        x, y = 'abcdefgh'.index(name[0]) * 50, (8 - int(name[1])) * 50
+        return f'<path class="{css}" d="M{x} {y}h50v50h-50z"/>'
+
+    dark = ''.join(f'M{f * 50} {r * 50}h50v50h-50z' for r in range(8) for f in range(8) if (r + f) % 2)
+    out = [f'<svg class="mini-board" viewBox="0 0 400 400" aria-hidden="true"><path class="dark" d="{dark}"/>']
+    out += [square(s, 'last') for s in last.split(',') if s]
+    if wrong:
+        out.append(square(wrong, 'wrong'))
+    for r, row in enumerate(rows):
+        f = 0
+        for ch in row:
+            if ch.isdigit():
+                f += int(ch)
+                continue
+            if ch.lower() not in 'kqrbnp':
+                raise ValueError(f'FEN with an unknown piece {ch!r}: {fen}')
+            piece = ('w' if ch.isupper() else 'b') + ch.lower()
+            out.append(f'<use href="/images/pieces/staunty.svg#p-{piece}" x="{f * 50}" y="{r * 50}" width="50" height="50"/>')
+            f += 1
+        if f != 8:
+            raise ValueError(f'FEN row {row!r} is not 8 squares: {fen}')
+    return ''.join(out) + '</svg>'
+
+
 # Pages where Safari's App Store banner would push the board down.
 NO_APP_BANNER = ('play', 'puzzles', 'daily')
 
@@ -551,6 +616,7 @@ def build_page(page, lang):
     text = text.replace('</head>', '    <link rel="stylesheet" href="css/nav.css">\n</head>', 1)
     text = text.replace('</body>', '<script type="module" src="/js/nav.js"></script>\n</body>', 1)
     text = text.replace('{{RATING}}', rating(lang))
+    text = re.sub(r'\{\{BOARD:([^}|]+)\|([^}|]*)\|([^}]*)\}\}', lambda m: board_svg(*m.groups()), text)
     text = translate(text, lang, name) if 'data-en=' in text else text
     text = re.sub(r'<html lang="[^"]*"', f'<html lang="{lang}"', text, count=1)
     # Drop the old head metadata; head_block writes a complete, consistent set.

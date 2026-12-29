@@ -13,6 +13,72 @@
 .page-card--gold h3 { color: var(--gold-bright); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+/* Learn, help, what's new and about: a column of sections. */
+.page-wrap--text { max-width: 812px; }
+.page-stack { padding: 48px 0 64px; display: flex; flex-direction: column; gap: 44px; }
+.page-stack--tight { gap: 20px; }
+.page-stack--tight .page-head { margin-bottom: 14px; }
+.page-head { display: flex; flex-direction: column; gap: 14px; }
+.page-stack h2 { margin: 0; }
+.page-stack p { margin: 0; line-height: 1.6; }
+.page-stack a:not([class]) { font-weight: 700; color: var(--accent-bright); }
+.page-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.page-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 20px; border-radius: 12px; border: 1px solid var(--border-hover); background: var(--bg-card); color: var(--text-primary); font-weight: 700; line-height: 1.2; text-decoration: none; }
+.page-btn:hover { background: var(--bg-card-hover); }
+.page-btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.page-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
+.page-cta h2 { font-size: 1.44rem; margin-bottom: 4px; }
+.page-card > h2 { margin-bottom: 10px; font-size: 1.44rem; }
+.page-card p { color: var(--text-secondary); }
+
+/* --- Learn --- */
+.guide-first { display: flex; background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; color: var(--text-primary); text-decoration: none; }
+.guide-first .guide-pic { flex: 0 0 240px; margin: 20px 0 20px 20px; }
+.guide-first > span:last-child { padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.guide-first em { font-style: normal; font-weight: 700; font-size: .94rem; color: var(--accent-bright); }
+.guide-first strong { font: 800 1.625rem/1.2 var(--font-display); }
+.guide-first strong + span { max-width: 52ch; color: var(--text-secondary); line-height: 1.6; }
+.guide-pic { display: block; border-radius: 8px; overflow: hidden; }
+.mini-board { display: block; width: 100%; height: auto; background: var(--board-light); }
+.mini-board .dark { fill: var(--board-dark); }
+.mini-board .last { fill: var(--board-highlight); }
+.mini-board .wrong { fill: rgba(214, 48, 49, .62); }
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; margin-top: 18px; }
+.guide-card { display: flex; align-items: center; gap: 16px; padding: 14px; color: var(--text-primary); text-decoration: none; }
+.guide-card:hover, .guide-first:hover { border-color: var(--border-hover); }
+.guide-card .guide-pic { flex: 0 0 116px; }
+.guide-card strong { display: block; margin-bottom: 4px; font: 700 1.125rem/1.3 var(--font-display); }
+.guide-card strong + span { color: var(--text-secondary); font-size: .94rem; line-height: 1.5; }
+.guide-rivals { display: grid; grid-template-columns: 1fr 1fr; }
+.guide-rivals img { display: block; width: 58px; height: 58px; }
+
+/* --- Help --- */
+.help { gap: 36px; }
+.help h2 { font-size: 1.44rem; }
+.help section[id] { scroll-margin-top: 76px; display: flex; flex-direction: column; gap: 10px; }
+.help-topics { display: flex; flex-wrap: wrap; gap: 10px; }
+.help .help-topics a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 99px; background: var(--bg-card); border: 1px solid var(--border-hover); color: var(--text-primary); font-size: .94rem; text-decoration: none; }
+.help .faq-item { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 14px; padding: 0 18px; }
+.help .faq-item summary { padding: 15px 0; cursor: pointer; font-weight: 700; font-size: 1.06rem; line-height: 1.4; }
+.help .faq-item > div { padding: 0 0 18px; color: var(--text-secondary); line-height: 1.6; }
+
+/* --- What's new --- */
+.release > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.release h2 { font-size: 1.44rem; }
+.release > div p { font-size: .94rem; }
+.release ul { margin: 14px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; line-height: 1.6; }
+article.release:first-of-type { background: var(--bg-card); }
+
+/* --- About --- */
+.about { gap: 52px; }
+.about-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 64px; }
+.about-hero .page-head { flex: 1 1 320px; max-width: 640px; }
+.about-hero strong { color: var(--text-primary); }
+.about-coach { width: 280px; height: 280px; margin: 0 auto; border-radius: 50%; background: #1D4FC0; }
+.about-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 26px 36px; margin-top: 22px; }
+.about-facts h3 { margin: 0 0 6px; font-size: 1.125rem; line-height: 1.3; }
+.about-facts p { color: var(--text-secondary); }
+
 /* --- The app --- */
 .app-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 36px 64px; padding: 52px 0 60px; }
 .app-hero-copy { flex: 1 1 320px; max-width: 620px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
@@ -49,6 +115,11 @@
     .app-feature, .app-feature:nth-of-type(even) { flex-direction: column; }
     .app-feature > div:first-child { flex: none; }
     .app-plan-grid { grid-template-columns: 1fr; }
+    .page-stack { padding: 36px 0 48px; }
+    .guide-first { flex-direction: column; }
+    .guide-first .guide-pic { flex: none; width: 200px; margin: 20px 0 0 20px; }
+    .page-cta .page-buttons, .page-cta > .page-btn { width: 100%; }
+    .page-cta .page-btn { flex: 1; }
 }
 /* On a phone, its own store first and as wide as the page; the other one, small. */
 [data-store] .app-qr { display: none; }
