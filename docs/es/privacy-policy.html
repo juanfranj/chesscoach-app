@@ -141,7 +141,7 @@
         }
     </style>
     <link rel="stylesheet" href="../css/nav.css">
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="99c70a95-73ed-42e6-9b14-41df867ac222" data-domains="chesscoach-app.com"></script>
+    <script async src="https://cloud.umami.is/script.js" data-website-id="99c70a95-73ed-42e6-9b14-41df867ac222" data-domains="chesscoach-app.com"></script>
 </head>
 <body class="chess-pattern-bg">
 
@@ -285,7 +285,7 @@
         <p><strong>Estadísticas de partidas contra bots:</strong> al terminar una partida contra un bot, la app envía a nuestro backend un registro breve (que bot, que motor jugo, el resultado, el número de jugadas, tu color, la plataforma y cuando termino la partida). Va asociado a un identificador de instalación aleatorio que crea la app — no es tu identificador publicitario, ni el Android ID, ni el identificador de proveedor de Apple — y <strong>nunca a tu cuenta</strong>, aunque hayas iniciado sesión. Solo lo usamos para medir y ajustar la dificultad de cada bot; no se vende ni se comparte. El identificador se sustituye cada 13 meses y los registros se borran a los 25 meses.</p>
         <p><strong>Notificaciones push:</strong> si permites las notificaciones, la app registra en nuestro backend un identificador de notificaciones push (un token de Firebase Cloud Messaging en Android, de Apple Push Notification service en iOS), junto con tu zona horaria, idioma, versión de la app, plataforma y qué tipos de aviso tienes activados. Si has iniciado sesión, se vincula a tu cuenta para que el resultado de tu partida online te llegue a ti y no a otra persona que use el mismo móvil. Solo lo usamos para enviarte los avisos que elijas (resultados de tus partidas online, tu puesto en la clasificación mensual y, solo si lo activas, torneos y novedades), nunca anuncios ni ofertas. Se desvincula de tu cuenta al cerrar sesión, y se borra al eliminar tu cuenta, cuando Google o Apple indican que ya no es válido o tras 270 días sin abrir la app. Puedes desactivar cada tipo en los ajustes de la app. Firebase Cloud Messaging (Google) en Android y el servicio de Apple en iOS solo entregan el mensaje.</p>
 
-        <h3>Datos que NO recopilamos:</h3>
+        <h3>Datos que la app NO recopila:</h3>
         <ul>
             <li>Tu nombre real, teléfono, dirección postal, fecha de nacimiento o genero</li>
             <li>Datos de ubicación — la bandera de país de tu perfil online la eliges tu, nunca se lee de tu dispositivo ni de tu dirección IP</li>
@@ -294,7 +294,7 @@
             <li>Contactos, fotos, microfono o cualquier otro archivo personal</li>
         </ul>
 
-        <p id="website-statistics"><strong>Estadísticas de la web (chesscoach-app.com, no de la app):</strong> contamos las visitas con Umami, que guarda los datos en la Unión Europea. Registra la página, el sitio del que vienes, la ubicación aproximada (país, región y ciudad), el tipo de dispositivo y su sistema, el tamaño de pantalla, el navegador y el idioma, y cuatro acciones: abrir un enlace a una tienda, terminar una partida, resolver un puzle y compartir su resultado. No usa cookies, no guarda tu dirección IP y no te identifica. Los datos se borran a los 6 meses.</p>
+        <p id="website-statistics"><strong>Estadísticas de la web (chesscoach-app.com, no de la app):</strong> contamos las visitas con Umami, que guarda los datos en la Unión Europea. Registra la página, el sitio del que vienes, la ubicación aproximada (país, región y ciudad), el tipo de dispositivo y su sistema, el tamaño de pantalla, el navegador y el idioma, y cuatro acciones: abrir un enlace a una tienda, terminar una partida, resolver un puzle y compartir su resultado. No usa cookies ni nos dice quién eres. Tu dirección IP sirve para calcular la ubicación aproximada y un identificador anónimo que cambia cada mes; no se guarda en las estadísticas, aunque Umami puede conservarla en sus registros técnicos y de seguridad. Las estadísticas se guardan 6 meses.</p>
 
         <!-- 3. AI Services -->
         <h2 id="ai-services">3. Servicios de IA, Backend y Compras</h2>

@@ -540,9 +540,10 @@ def store_links(text, page, lang):
                 f'%26utm_campaign%3D{campaign}%26utm_content%3D{m.group(1)}')
 
     def apple(m):
+        slot = m.group(1)
+        short = name[:40 - len(f'web__{lang}_{slot}')]  # App Store Connect takes 40 characters at most
         return (f'https://apps.apple.com/app/apple-store/id6790447113?pt={APP_STORE_PROVIDER}'
-                # App Store Connect takes 40 characters at most.
-                f'&amp;ct={f"{campaign}_{m.group(1)}"[:40]}&amp;mt=8')
+                f'&amp;ct=web_{short}_{lang}_{slot}&amp;mt=8')
 
     text = re.sub(r'\{\{PLAY:([a-z]+)\}\}', play, text)
     return re.sub(r'\{\{APPSTORE:([a-z]+)\}\}', apple, text)
@@ -593,7 +594,8 @@ def board_svg(fen, last='', wrong=''):
 
 
 # Anonymous visits, without cookies (src/js/common/measure.js adds the clicks). Only on the real site.
-UMAMI = ('<script defer src="https://cloud.umami.is/script.js" data-website-id="99c70a95-73ed-42e6-9b14-41df867ac222" '
+# async, never defer: a deferred script holds back every module of the page until it answers.
+UMAMI = ('<script async src="https://cloud.umami.is/script.js" data-website-id="99c70a95-73ed-42e6-9b14-41df867ac222" '
          'data-domains="chesscoach-app.com"></script>')
 
 

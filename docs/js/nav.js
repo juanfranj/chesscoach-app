@@ -10,11 +10,13 @@ if (store) {
     document.querySelectorAll('[data-ios][data-android]').forEach((a) => { a.href = a.dataset[store]; });
 }
 
-document.addEventListener('click', (e) => {
+function countStore(e) {
     const link = e.target.closest('a[href]');
     const click = link && storeClick(link.href);
     if (click) track('store', click);
-});
+}
+document.addEventListener('click', countStore);
+document.addEventListener('auxclick', (e) => { if (e.button === 1) countStore(e); });
 
 document.querySelector('[data-today]').textContent = new Date().toLocaleDateString(
     document.documentElement.lang === 'es' ? 'es' : 'en-GB', { day: 'numeric', month: 'long' });
