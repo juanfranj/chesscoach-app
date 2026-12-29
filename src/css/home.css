@@ -377,3 +377,4 @@
 .h-new-link i { font-style: normal; color: var(--gold-bright); transition: transform .2s ease; }
 .h-new-link:hover { color: var(--text-primary); border-color: rgba(227, 181, 76, .6); }
 .h-new-link:hover i { transform: translateX(3px); }
+.h-app-entry + .store-rating { margin-bottom: .6rem; }
