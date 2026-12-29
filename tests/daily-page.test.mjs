@@ -28,6 +28,11 @@ test('the result of the day survives and adds up', () => {
     assert.equal(dayResult(all, null, '2027-01-16').done, false);
 });
 
+test('a day already done does not change: another tab may still be playing it', () => {
+    const done = withResult(null, D, { done: true });
+    assert.deepEqual(dayResult(withResult(done, D, { misses: 1, solution: true }), null, D), { done: true, misses: 0, hint: false, solution: false });
+});
+
 test('done on the old puzzles page: done, but we do not know how', () => {
     assert.deepEqual(dayResult(null, { dailyDone: D }, D), { done: true, unknown: true, misses: 0, hint: false, solution: false });
     assert.equal(dayResult(null, { dailyDone: '2027-01-14' }, D).done, false);

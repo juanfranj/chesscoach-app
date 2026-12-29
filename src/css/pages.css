@@ -96,7 +96,7 @@ article.release:first-of-type { background: var(--bg-card); }
 .app-feature p { margin-top: 10px; color: var(--text-secondary); font-size: 1.06rem; line-height: 1.6; }
 .app-shot { width: 280px; height: 430px; flex-shrink: 0; overflow: hidden; border: 6px solid #1B2A4C; border-bottom: 0; border-radius: 28px 28px 0 0; background: #F5F4F9; }
 /* The coach's comment is at the bottom of its screen. */
-.app-shot--tall { height: 566px; }
+.app-shot--tall { height: 524px; }
 .app-shot img { display: block; width: 100%; height: auto; }
 .app-plans { padding: 60px 0 64px; }
 .app-plans h2 + .page-lede { margin-top: 8px; }
@@ -127,7 +127,7 @@ article.release:first-of-type { background: var(--bg-card); }
     [data-store] .app-hero .stores { flex-direction: column; align-items: stretch; width: 100%; gap: 10px; }
     [data-store] .app-hero .store-button { justify-content: center; }
     [data-store="ios"] .app-hero .store-button[data-kind="ios"],
-    [data-store="android"] .app-hero .store-button[data-kind="android"] { order: -1; min-height: 60px; background: var(--brand); border-color: var(--brand); }
+    [data-store="android"] .app-hero .store-button[data-kind="android"] { order: -1; min-height: 60px; background: var(--brand); border-color: var(--brand); color: #fff; }
     [data-store="ios"] .app-hero .store-button[data-kind="ios"] small,
     [data-store="android"] .app-hero .store-button[data-kind="android"] small { color: #fff; }
     [data-store="ios"] .app-hero .store-button[data-kind="android"],

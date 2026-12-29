@@ -4,6 +4,7 @@
 import { Chess } from '../vendor/chess.js';
 import { createBoard } from '../board/board.js';
 import { loadJSON, saveJSON } from '../common/store.js';
+import { track } from '../common/measure.js';
 import { createEngine } from './engine.js';
 import { RIVALS, recipeFor, botMove, shouldResign } from './bot.js';
 import { gameAccuracy, keyMoments } from './review.js';
@@ -329,6 +330,7 @@ function finish(outcome, why, line) {
     game.over = true;
     game.result = outcome === 'draw' ? '1/2-1/2' : (outcome === 'win') === (game.color === 'w') ? '1-0' : '0-1';
     saveJSON('play', null);
+    track('game', { rival: game.rival.id, result: outcome });
     board.setInteractive(false);
     $('pl-end-avatar').src = `/media/rivals/bot_${game.rival.id}.webp`;
     $('pl-result').textContent = t.results[outcome];

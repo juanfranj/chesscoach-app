@@ -6,6 +6,7 @@ import { dayResult, withResult } from './daily-result.js';
 import { solutionLine } from './trainer.js';
 import { createSession } from './session.js';
 import { share, shareText } from './share.js';
+import { track } from '../common/measure.js';
 import { LANG, t, themeNames, sanForSpeech } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
@@ -14,12 +15,14 @@ const TODAY = localDate(new Date());
 const DATE = sharedDate(location.search, new Date()) ?? TODAY;
 
 let record = null;
-let result = dayResult(loadJSON('daily', null), loadJSON('puzzles', null), DATE);
+let days = loadJSON('daily', null);
+let result = dayResult(days, loadJSON('puzzles', null), DATE);
 
 function save(change) {
-    const all = withResult(loadJSON('daily', null), DATE, change);
-    saveJSON('daily', all);
-    result = dayResult(all, null, DATE);
+    // Another tab may have written; with the storage blocked, what this one remembers.
+    days = withResult(loadJSON('daily', null) ?? days, DATE, change);
+    saveJSON('daily', days);
+    result = dayResult(days, null, DATE);
 }
 
 function say(html, tone) {
@@ -33,11 +36,21 @@ const session = createSession($('dp-board'), {
     say: (html, tone) => say(tone || !html ? html : `${html} ${t.find}.`, tone),
     state: (finished) => { $('dp-hint').disabled = $('dp-solution').disabled = finished; },
     miss: () => save({ misses: result.misses + 1 }),
-    hint: () => save({ hint: true }),
-    solution: () => save({ solution: true }),
+    hint({ from, to }, again) {
+        save({ hint: true });
+        say(again ? t.hintMove(from, to) : t.hintPiece(from));
+    },
+    solution() {
+        save({ solution: true });
+        say(t.showing);
+    },
     end(how) {
-        if (how === 'solved') save({ done: true });
+        if (how === 'solved') {
+            save({ done: true });
+            track('puzzle', { page: 'daily' });
+        }
         showEnd();
+        $('dp-end-title').focus({ preventScroll: true }); // read out, and the button that had the focus is gone
     },
 });
 
@@ -72,6 +85,7 @@ $('dp-retry').addEventListener('click', () => {
 $('dp-share').addEventListener('click', async () => {
     const what = shareText({ date: DATE, lang: LANG, ...result });
     const how = await share(what);
+    if (how !== 'cancelled') track('share');
     $('dp-shared').textContent = { copied: t.copied, manual: t.copyByHand }[how] ?? '';
     $('dp-manual').hidden = how !== 'manual';
     if (how === 'manual') {
@@ -87,12 +101,21 @@ $('dp-today').hidden = DATE === TODAY;
 // The friend may read another language: the switch keeps the shared puzzle.
 document.querySelectorAll('[data-lang-link]').forEach((a) => { a.search = location.search; });
 
+// A tab left open since yesterday: today's puzzle, or the way to it if this one is still being played.
+function newDay() {
+    if (document.hidden || localDate(new Date()) === TODAY) return;
+    if (DATE === TODAY && !$('dp-end').hidden) location.reload();
+    else $('dp-today').hidden = false;
+}
+document.addEventListener('visibilitychange', newDay);
+addEventListener('pageshow', newDay);
+
 say(t.loading);
 try {
     const res = await fetch(`/data/puzzles/daily-${DATE.slice(0, 4)}.json`);
     if (!res.ok) throw new Error(res.status);
     record = puzzleOf(await res.json(), DATE);
-    if (result.done) {
+    if (result.done || result.solution) {
         session.showSolved(record);
         showEnd();
     } else {

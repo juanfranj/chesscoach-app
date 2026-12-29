@@ -11,7 +11,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 /**
  * @param on.say(html, tone)  the message to the player
  * @param on.state(finished)  the puzzle starts or ends: the buttons follow it
- * @param on.miss() / on.hint() / on.solution()  as they happen
+ * @param on.miss() / on.hint({ from, to }, again) / on.solution()  as they happen
  * @param on.end('solved' | 'shown')
  */
 export function createSession(boardEl, on) {
@@ -118,7 +118,7 @@ export function createSession(boardEl, on) {
             if (!puzzle || finished) return;
             const h = hintOf(puzzle);
             if (!h) return;
-            on.hint();
+            on.hint(h, hintStep > 0);
             board.clearMarks();
             board.mark([h.from], 'hint');
             if (hintStep > 0) board.arrow(h.from, h.to, 'hint');

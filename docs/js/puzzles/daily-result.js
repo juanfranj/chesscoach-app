@@ -16,8 +16,10 @@ export function dayResult(all, puzzles, date) {
     };
 }
 
-/** [all] with the change written. The day just touched goes last and the oldest ones fall off. */
+/** [all] with the change written. A day already done stays as it is: another tab may still be playing it.
+ *  The day just touched goes last and the oldest ones fall off. */
 export function withResult(all, date, change) {
+    if (dayResult(all, null, date).done) return all;
     const { [date]: before, ...others } = isObject(all) ? all : {};
     return Object.fromEntries([...Object.entries(others), [date, { ...dayResult({ [date]: before }, null, date), ...change }]]
         .slice(-DAYS_KEPT));

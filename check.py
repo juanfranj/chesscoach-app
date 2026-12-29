@@ -101,7 +101,7 @@ def check_chrome(path, page, lang):
     rel = os.path.relpath(path, OUT)
     html = open(path, encoding='utf-8').read()
     once = {'site header': '<header class="site-nav"', 'footer': '<footer class="site-footer"', '<main>': '<main',
-            'nav.css': 'css/nav.css"', 'nav.js': 'js/nav.js"', 'skip link': 'class="skip-link" href="#content"',
+            'nav.css': 'css/nav.css"', 'nav.js': 'js/nav.js"', 'visit count': 'data-website-id="', 'skip link': 'class="skip-link" href="#content"',
             'id="content"': 'id="content"', 'download button': 'class="site-nav-cta"'}
     for what, mark in once.items():
         n = html.count(mark)

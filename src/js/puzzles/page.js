@@ -5,6 +5,7 @@ import { updateRating, bandFor } from './rating.js';
 import { localDate, dailyRedirect } from './daily.js';
 import { pickNext } from './trainer.js';
 import { createSession } from './session.js';
+import { track } from '../common/measure.js';
 import { LANG, t, themeNames } from './i18n.js';
 
 const moved = dailyRedirect(location.search, LANG);
@@ -39,7 +40,10 @@ const session = createSession($('pz-board'), {
     solution: () => count(false),
     end(how) {
         const clean = !counted; // a miss earlier in this puzzle already counted it as failed
-        if (how === 'solved') count(true);
+        if (how === 'solved') {
+            count(true);
+            track('puzzle', { page: 'puzzles' });
+        }
         const text = how === 'shown' ? t.shown : clean ? t.solved : t.failedSolved;
         const names = themeNames(session.puzzle.themes);
         say(`<strong>${text}</strong>` + (names.length ? ` <span class="pz-theme">${t.theme}: ${names.join(' · ')}</span>` : ''),

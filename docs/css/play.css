@@ -13,6 +13,8 @@
 }
 .app-board-col { width: var(--board); display: flex; flex-direction: column; gap: 8px; }
 .app-board-col .cb-board { width: var(--board); }
+/* The board's place is kept while its script loads. */
+.app-board-col > :is(#pz-board, #dp-board, #pl-board) { width: var(--board); aspect-ratio: 1; }
 .app-strip { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 .app-strip img { border-radius: 50%; }
 .app-strip strong { font: 800 1rem var(--font-display); }
@@ -207,6 +209,7 @@
 .dp-end-head { display: flex; align-items: center; gap: 14px; }
 .dp-end-head img { width: 76px; height: 76px; object-fit: contain; flex-shrink: 0; }
 .dp-end-head h2 { margin: 0; color: var(--success); font: 800 1.3rem/1.3 var(--font-display); }
+.dp-end-head h2:focus { outline: none; }
 .dp-end-head h2.shown { color: var(--grade-inaccuracy); }
 .dp-end-head p { margin: 2px 0 0; color: var(--text-secondary); line-height: 1.4; }
 .dp-line { margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--bg-card); font: 500 .94rem/1.7 var(--font-mono); overflow-wrap: anywhere; }
@@ -219,6 +222,8 @@
 .dp-app p { margin: 0; line-height: 1.45; color: var(--ice-bright); }
 .dp-app strong { display: block; color: var(--text-primary); font-family: var(--font-display); }
 .dp-app a, .dp-more a { font-weight: 700; color: var(--accent-bright); }
+.dp-noscript { padding: 20px 16px; }
+.dp-noscript a { font-weight: 700; color: var(--accent-bright); }
 .dp-more { margin: 0; color: var(--text-secondary); font-size: .94rem; }
 .dp-facts { max-width: 1132px; margin: 0 auto; padding: 36px 24px 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px 40px; }
 .dp-facts h2 { margin: 0 0 6px; font: 700 1.125rem/1.3 var(--font-display); }

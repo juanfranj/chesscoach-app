@@ -541,7 +541,8 @@ def store_links(text, page, lang):
 
     def apple(m):
         return (f'https://apps.apple.com/app/apple-store/id6790447113?pt={APP_STORE_PROVIDER}'
-                f'&amp;ct={campaign}_{m.group(1)}&amp;mt=8')
+                # App Store Connect takes 40 characters at most.
+                f'&amp;ct={f"{campaign}_{m.group(1)}"[:40]}&amp;mt=8')
 
     text = re.sub(r'\{\{PLAY:([a-z]+)\}\}', play, text)
     return re.sub(r'\{\{APPSTORE:([a-z]+)\}\}', apple, text)
@@ -591,6 +592,11 @@ def board_svg(fen, last='', wrong=''):
     return ''.join(out) + '</svg>'
 
 
+# Anonymous visits, without cookies (src/js/common/measure.js adds the clicks). Only on the real site.
+UMAMI = ('<script defer src="https://cloud.umami.is/script.js" data-website-id="99c70a95-73ed-42e6-9b14-41df867ac222" '
+         'data-domains="chesscoach-app.com"></script>')
+
+
 # Pages where Safari's App Store banner would push the board down.
 NO_APP_BANNER = ('play', 'puzzles', 'daily')
 
@@ -613,7 +619,7 @@ def build_page(page, lang):
     text = store_links(text, page, lang)
     text = mark_section(text, page)
     # The header and footer are on every page, and so are their styles and script.
-    text = text.replace('</head>', '    <link rel="stylesheet" href="css/nav.css">\n</head>', 1)
+    text = text.replace('</head>', f'    <link rel="stylesheet" href="css/nav.css">\n    {UMAMI}\n</head>', 1)
     text = text.replace('</body>', '<script type="module" src="/js/nav.js"></script>\n</body>', 1)
     text = text.replace('{{RATING}}', rating(lang))
     text = re.sub(r'\{\{BOARD:([^}|]+)\|([^}|]*)\|([^}]*)\}\}', lambda m: board_svg(*m.groups()), text)
