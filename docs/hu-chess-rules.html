@@ -24,6 +24,7 @@
     <meta name="twitter:image" content="https://chesscoach-app.com/images/og-card-v2.jpg">
     <meta property="og:locale:alternate" content="es_ES">
     <script>(function(){var s=null;try{s=localStorage.getItem("cheescoach-lang")}catch(e){}var es="es/hu-chess-rules.html",back=(document.referrer||"").split("#")[0]===new URL(es,location.href).href;if(s==="es"||(s===null&&!back&&/^es\b/i.test(navigator.language||""))){location.replace(es+location.search+location.hash)}})();</script>
+    <meta name="apple-itunes-app" content="app-id=6790447113">
     <link rel="icon" type="image/png" href="app_icon_chesscoach.png">
 
     <!-- Fonts -->
@@ -155,10 +156,10 @@
         <a href="play-chess-against-computer.html">Play</a>
         <a href="chess-puzzles.html">Puzzles</a>
         <a href="learn-chess.html">Learn</a>
-        <a href="./#download">The app</a>
+        <a href="chess-coach-app.html">The app</a>
     </nav>
     <div class="site-nav-end">
-        <a href="./#download" class="site-nav-cta">Download</a>
+        <a href="chess-coach-app.html" class="site-nav-cta" data-ios="https://apps.apple.com/app/apple-store/id6790447113?pt=129140502&amp;ct=web_hu_chess_rules_en_nav&amp;mt=8" data-android="https://play.google.com/store/apps/details?id=com.app.cheescoach&amp;referrer=utm_source%3Dchesscoach-app.com%26utm_medium%3Dwebsite%26utm_campaign%3Dweb_hu_chess_rules_en%26utm_content%3Dnav">Download</a>
         <div class="lang-toggle" role="group" aria-label="Language"><a href="hu-chess-rules.html" hreflang="en" lang="en" data-lang-link="en" class="active" aria-current="page">EN</a><a href="es/hu-chess-rules.html" hreflang="es" lang="es" data-lang-link="es">ES</a></div>
         <!-- <details> so that the menu opens without JavaScript; js/nav.js only adds Escape and closing. -->
         <details class="site-menu">
@@ -171,7 +172,7 @@
                     <li><a href="play-chess-against-computer.html"><span>Play</span> <small>5 rivals</small></a></li>
                     <li><a href="chess-puzzles.html"><span>Puzzles</span> <small>at your level</small></a></li>
                     <li><a href="learn-chess.html"><span>Learn</span> <small>8 guides</small></a></li>
-                    <li><a href="./#download"><span>The app</span></a></li>
+                    <li><a href="chess-coach-app.html"><span>The app</span></a></li>
                 </ul>
                 <ul class="site-menu-more">
                     <li><a href="https://www.instagram.com/chesscoachapp/" target="_blank" rel="noopener">Instagram</a></li>
@@ -179,7 +180,7 @@
                 </ul>
                 <div class="site-menu-foot">
                     <div class="lang-links" role="group" aria-label="Language"><a href="hu-chess-rules.html" hreflang="en" lang="en" data-lang-link="en" class="active" aria-current="page">English</a><a href="es/hu-chess-rules.html" hreflang="es" lang="es" data-lang-link="es">Español</a></div>
-                    <a href="./#download" class="site-menu-cta">Download the app</a>
+                    <a href="chess-coach-app.html" class="site-menu-cta" data-ios="https://apps.apple.com/app/apple-store/id6790447113?pt=129140502&amp;ct=web_hu_chess_rules_en_nav&amp;mt=8" data-android="https://play.google.com/store/apps/details?id=com.app.cheescoach&amp;referrer=utm_source%3Dchesscoach-app.com%26utm_medium%3Dwebsite%26utm_campaign%3Dweb_hu_chess_rules_en%26utm_content%3Dnav">Download the app</a>
                 </div>
             </nav>
         </details>
@@ -247,7 +248,7 @@
         <div>
             <h2>The app</h2>
             <ul>
-                <li><a href="./#download">What it does and download</a></li>
+                <li><a href="chess-coach-app.html">What it does and download</a></li>
                 <li><a href="api-setup.html">Set up your AI</a></li>
                 <li><a href="open-source.html">Open source</a></li>
                 <li><a href="https://play.google.com/store/apps/details?id=com.app.cheescoach&amp;showAllReviews=true" target="_blank" rel="noopener">Review on Google Play</a></li>
@@ -284,7 +285,7 @@
         });
     })();
     </script>
-<script src="js/nav.js"></script>
+<script type="module" src="/js/nav.js"></script>
 <script>document.querySelectorAll("[data-lang-link]").forEach(function(a){var k=function(){try{localStorage.setItem("cheescoach-lang",a.getAttribute("data-lang-link"))}catch(e){}};a.addEventListener("click",k);a.addEventListener("auxclick",k)});</script>
 </body>
 </html>

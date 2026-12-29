@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Chess Coach</title>
+    <meta name="robots" content="noindex">
+    <script type="module">
+        // The QR code and other printed links point here, so their destination can change without reprinting them.
+        import { visitorStore } from '/js/common/store-link.js';
+        const link = document.getElementById(visitorStore() || '');
+        if (link) location.replace(link.href);
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link rel="icon" type="image/webp" href="/images/app/icon.webp">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <style>
+        body { min-height: 100vh; display: grid; place-items: center; padding: var(--space-6); text-align: center; }
+        .get img { margin: 0 auto; border-radius: 18px; }
+        .get h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 5vw, 2.6rem); margin: var(--space-5) 0 var(--space-3); }
+        .get p { color: var(--text-secondary); margin-bottom: var(--space-6); }
+        .get .links { display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap; }
+    </style>
+</head>
+<body>
+<main class="get">
+    <img src="/images/app/icon.webp" alt="" width="80" height="80">
+    <h1>Chess Coach</h1>
+    <p>Choose your store · <span lang="es">Elige tu tienda</span></p>
+    <div class="links">
+        <a class="btn btn-primary" id="android" href="https://play.google.com/store/apps/details?id=com.app.cheescoach&amp;referrer=utm_source%3Dchesscoach-app.com%26utm_medium%3Dwebsite%26utm_campaign%3Dweb_qr%26utm_content%3Dget">Google Play</a>
+        <a class="btn btn-primary" id="ios" href="https://apps.apple.com/app/apple-store/id6790447113?pt=129140502&amp;ct=web_qr_get&amp;mt=8">App Store</a>
+    </div>
+</main>
+</body>
+</html>

@@ -115,6 +115,15 @@ META = {
                'El método del pájaro carpintero explicado: el set, los siete ciclos de 28 días a uno y una app '
                'que los lleva por ti con dos sets de 150 posiciones.'),
     },
+    'app': {
+        'slug': {'en': 'chess-coach-app', 'es': 'app-de-ajedrez'},
+        'en': ('Chess app with a coach for iPhone, iPad and Android | Chess Coach',
+               'What Chess Coach does, what is free and what is Premium. Play, understand your mistakes and train '
+               'your weak spots. No ads, no subscription.'),
+        'es': ('App de ajedrez con coach para iPhone y Android | Chess Coach',
+               'Qué hace Chess Coach, qué es gratis y qué es Premium. Juega, entiende tus errores y entrena tus '
+               'puntos débiles. Sin anuncios ni suscripción.'),
+    },
     'play': {
         'slug': {'en': 'play-chess-against-computer', 'es': 'jugar-al-ajedrez-contra-la-maquina'},
         'en': ('Play chess against the computer free | Chess Coach',
@@ -377,6 +386,8 @@ def head_block(page, lang):
             'var es="' + es + '",back=(document.referrer||"").split("#")[0]===new URL(es,location.href).href;'
             'if(s==="es"||(s===null&&!back&&/^es\\b/i.test(navigator.language||"")))'
             '{location.replace(es+location.search+location.hash)}})();</script>')
+    if page not in NO_APP_BANNER:
+        lines.append('<meta name="apple-itunes-app" content="app-id=6790447113">')
     if page == 'index':
         lines.append('<script type="application/ld+json">' + json.dumps(structured_data(lang), ensure_ascii=False) + '</script>')
     return '\n    '.join(lines)
@@ -441,7 +452,7 @@ NAV = [
     ('learn', 'learn-chess.html', ['learn-chess', 'ai-chess-coach', 'chess-opening-trainer', 'chess-pawn-structures',
                                    'essential-chess-endgames', 'how-to-calculate-in-chess', 'woodpecker-method',
                                    'chess-bots']),
-    ('app', 'index.html#download', []),
+    ('app', 'chess-coach-app.html', ['app']),
 ]
 
 
@@ -493,6 +504,23 @@ def store_links(text, page, lang):
     return re.sub(r'\{\{APPSTORE:([a-z]+)\}\}', apple, text)
 
 
+# The rating on the store's own page, copied by hand: check.py asks for a new look every 60 days.
+# No structured data for it: Google does not accept ratings taken from another site.
+RATING = {'stars': 4.5, 'reviews': 745, 'date': '2026-12-29'}
+
+
+def rating(lang):
+    stars = str(RATING['stars']).replace('.', ',' if lang == 'es' else '.')
+    text = f'en Google Play · {RATING["reviews"]} opiniones' if lang == 'es' else f'on Google Play · {RATING["reviews"]} reviews'
+    return ('<p class="store-rating"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">'
+            '<path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></svg>'
+            f'<strong>{stars}</strong> <span>{text}</span></p>')
+
+
+# Pages where Safari's App Store banner would push the board down.
+NO_APP_BANNER = ('play', 'puzzles')
+
+
 def faq_schema(text):
     """FAQPage from the page's own <details class="faq-item"> blocks, so the two never disagree."""
     items = re.findall(r'<details class="faq-item"[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>', text, re.S)
@@ -512,7 +540,8 @@ def build_page(page, lang):
     text = mark_section(text, page)
     # The header and footer are on every page, and so are their styles and script.
     text = text.replace('</head>', '    <link rel="stylesheet" href="css/nav.css">\n</head>', 1)
-    text = text.replace('</body>', '<script src="js/nav.js"></script>\n</body>', 1)
+    text = text.replace('</body>', '<script type="module" src="/js/nav.js"></script>\n</body>', 1)
+    text = text.replace('{{RATING}}', rating(lang))
     text = translate(text, lang, name) if 'data-en=' in text else text
     text = re.sub(r'<html lang="[^"]*"', f'<html lang="{lang}"', text, count=1)
     # Drop the old head metadata; head_block writes a complete, consistent set.
@@ -566,7 +595,7 @@ def main():
     for item in ASSETS:
         s, d = os.path.join(SRC, item), os.path.join(OUT, item)
         shutil.copytree(s, d, ignore=shutil.ignore_patterns('.DS_Store')) if os.path.isdir(s) else shutil.copy2(s, d)
-    for extra in ('404.html', 'robots.txt', '.nojekyll'):
+    for extra in ('404.html', 'get.html', 'robots.txt', '.nojekyll'):
         shutil.copy2(os.path.join(SRC, extra), os.path.join(OUT, extra))
     open(os.path.join(OUT, 'CNAME'), 'w').write(DOMAIN + '\n')
     open(os.path.join(OUT, 'sitemap.xml'), 'w').write(sitemap())

@@ -1,0 +1,64 @@
+/* ============================================================
+   The site's own pages: the app, learn, help, what's new, about
+   and the daily puzzle. Built on css/variables.css.
+   ============================================================ */
+
+.page-wrap { width: min(1132px, 100% - 48px); margin-inline: auto; }
+.page-wrap :is(h1, h2, h3) { font-family: var(--font-display); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; text-wrap: balance; }
+.page-wrap h1 { font-size: clamp(2rem, 4.4vw, 3rem); letter-spacing: -.025em; line-height: 1.1; }
+.page-wrap h2, .app-feature h3 { font-size: clamp(1.44rem, 2.6vw, 1.88rem); }
+.page-lede { color: var(--text-secondary); font-size: 1.125rem; line-height: 1.6; max-width: 62ch; }
+.page-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 18px; padding: 24px; }
+.page-card--gold { background: var(--bg-card); border-color: rgba(227, 181, 76, .5); }
+.page-card--gold h3 { color: var(--gold-bright); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* --- The app --- */
+.app-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 36px 64px; padding: 52px 0 60px; }
+.app-hero-copy { flex: 1 1 320px; max-width: 620px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.app-hero .stores { justify-content: flex-start; }
+.app-hero .store-button { border-radius: 12px; }
+.app-qr { width: 300px; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; }
+.app-qr img { border: 10px solid #fff; border-radius: 12px; background: #fff; }
+.app-qr p { line-height: 1.45; color: var(--text-secondary); font-size: .94rem; }
+.app-qr strong { display: block; color: var(--text-primary); font: 800 1.125rem/1.4 var(--font-display); }
+.app-features { background: #0B142B; }
+.app-features .page-wrap { display: flex; flex-direction: column; gap: 60px; padding-top: 60px; }
+.app-feature { display: flex; align-items: center; justify-content: center; gap: 24px 72px; }
+.app-feature:nth-of-type(even) { flex-direction: row-reverse; }
+.app-feature > div:first-child { flex: 0 1 480px; }
+.app-feature p { margin-top: 10px; color: var(--text-secondary); font-size: 1.06rem; line-height: 1.6; }
+.app-shot { width: 280px; height: 430px; flex-shrink: 0; overflow: hidden; border: 6px solid #1B2A4C; border-bottom: 0; border-radius: 28px 28px 0 0; background: #F5F4F9; }
+/* The coach's comment is at the bottom of its screen. */
+.app-shot--tall { height: 566px; }
+.app-shot img { display: block; width: 100%; height: auto; }
+.app-plans { padding: 60px 0 64px; }
+.app-plans h2 + .page-lede { margin-top: 8px; }
+.app-plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0; }
+.app-plan-grid h3 { font-size: 1.375rem; }
+.ticks { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+.ticks li { position: relative; padding-left: 32px; line-height: 1.5; }
+.ticks li::before { content: ''; position: absolute; left: 3px; top: .28em; width: 13px; height: 7px; border: solid var(--success); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+.page-card--gold .ticks li::before { border-color: var(--gold); }
+.app-credits { max-width: 72ch; color: var(--text-secondary); line-height: 1.6; }
+
+@media (max-width: 767px) {
+    .page-wrap { width: calc(100% - 40px); }
+    .app-hero { padding: 36px 0 48px; }
+    .app-qr { display: none; }
+    .app-feature, .app-feature:nth-of-type(even) { flex-direction: column; }
+    .app-feature > div:first-child { flex: none; }
+    .app-plan-grid { grid-template-columns: 1fr; }
+}
+/* On a phone, its own store first and as wide as the page; the other one, small. */
+[data-store] .app-qr { display: none; }
+@media (max-width: 767px) {
+    [data-store] .app-hero .stores { flex-direction: column; align-items: stretch; width: 100%; gap: 10px; }
+    [data-store] .app-hero .store-button { justify-content: center; }
+    [data-store="ios"] .app-hero .store-button[data-kind="ios"],
+    [data-store="android"] .app-hero .store-button[data-kind="android"] { order: -1; min-height: 60px; background: var(--brand); border-color: var(--brand); }
+    [data-store="ios"] .app-hero .store-button[data-kind="ios"] small,
+    [data-store="android"] .app-hero .store-button[data-kind="android"] small { color: #fff; }
+    [data-store="ios"] .app-hero .store-button[data-kind="android"],
+    [data-store="android"] .app-hero .store-button[data-kind="ios"] { background: none; border-color: transparent; padding-block: 6px; }
+}

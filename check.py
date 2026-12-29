@@ -3,6 +3,7 @@
 
 Run after build.py. Exits 1 and lists every problem it finds; prints OK otherwise.
 """
+import datetime
 import os
 import re
 import sys
@@ -121,6 +122,18 @@ def check_chrome(path, page, lang):
         fail(f'{rel}: offers a language it does not have')
 
 
+def check_loose_pages():
+    """404 and get are copied as they are, so nothing above looks at their links."""
+    for name in ('404.html', 'get.html'):
+        html = open(os.path.join(OUT, name), encoding='utf-8').read()
+        if '<meta name="robots" content="noindex">' not in html:
+            fail(f'{name}: must say noindex')
+        for ref in re.findall(r'(?:href|src)="(/[^"#?]*)', html):
+            path = os.path.join(OUT, ref.lstrip('/'))
+            if not any(os.path.exists(p) for p in (path, path + '.html')):
+                fail(f'{name}: broken link {ref}')
+
+
 def check_script_paths():
     """fetch() and new Worker() in our JS must use root-absolute paths: the same file runs
     under /es/, where a relative path would point at /es/data/... and 404."""
@@ -164,9 +177,10 @@ def main():
         check_chrome(os.path.join(OUT, build.page_file(page)), page, 'en')
         if page in BILINGUAL:
             check_chrome(os.path.join(OUT, 'es', build.page_file(page, 'es')), page, 'es')
+    check_loose_pages()
     check_script_paths()
     check_module_scripts()
-    for extra in ('CNAME', 'robots.txt', 'sitemap.xml', '404.html', '.nojekyll'):
+    for extra in ('CNAME', 'robots.txt', 'sitemap.xml', '404.html', 'get.html', '.nojekyll'):
         if not os.path.exists(os.path.join(OUT, extra)):
             fail(f'{extra}: missing')
     if os.path.exists(os.path.join(OUT, 'CNAME')):
@@ -182,6 +196,9 @@ def main():
                           open(os.path.join(OUT, 'sitemap.xml')).read())
         if len(alts) != 3 * 2 * len(BILINGUAL) or any(a not in want for a in alts):
             fail(f'sitemap.xml: {len(alts)} alternates, expected {3 * 2 * len(BILINGUAL)} pointing at listed URLs')
+    age = (datetime.date.today() - datetime.date.fromisoformat(build.RATING['date'])).days
+    if age > 60:
+        print(f'NOTE: the Google Play rating is {age} days old; look it up and update RATING in build.py')
     if problems:
         print('FAIL')
         for p in problems:
