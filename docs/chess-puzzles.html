@@ -71,6 +71,7 @@
                 <ul class="site-menu-main">
                     <li><a href="play-chess-against-computer.html"><span>Play</span> <small>5 rivals</small></a></li>
                     <li><a href="chess-puzzles.html" aria-current="page"><span>Puzzles</span> <small>at your level</small></a></li>
+                    <li><a href="daily-chess-puzzle.html"><span>Puzzle of the day</span> <small data-today></small></a></li>
                     <li><a href="learn-chess.html"><span>Learn</span> <small>8 guides</small></a></li>
                     <li><a href="chess-coach-app.html"><span>The app</span></a></li>
                 </ul>
@@ -105,11 +106,11 @@
             <h1 class="app-title">Chess puzzles</h1>
             <span class="pz-rating"><strong id="pz-rating">1200</strong><small>your rating</small></span>
         </div>
-        <div class="pz-tabs" role="tablist" aria-label="Mode">
-            <button type="button" role="tab" id="pz-tab-train" aria-selected="true" aria-controls="pz-panel">Train</button>
-            <button type="button" role="tab" id="pz-tab-daily" aria-selected="false" aria-controls="pz-panel" tabindex="-1">Puzzle of the day</button>
-        </div>
-        <div id="pz-panel" role="tabpanel" aria-labelledby="pz-tab-train" class="pz-panel">
+        <nav class="pz-tabs" aria-label="Puzzles">
+            <a href="chess-puzzles.html" aria-current="page">Train</a>
+            <a href="daily-chess-puzzle.html">Puzzle of the day</a>
+        </nav>
+        <div class="pz-panel">
             <p id="pz-feedback" class="pz-feedback" aria-live="polite"></p>
             <div class="pz-controls">
                 <button type="button" id="pz-hint" class="pz-btn hint">Hint</button>
@@ -144,6 +145,7 @@
 
             <h2>The puzzle of the day</h2>
             <p>Everyone gets the same puzzle each day, here and in the app, chosen from positions rated around 1200 to 1600. It does not change your rating: it is a short daily habit.</p>
+            <p><a href="daily-chess-puzzle.html">Solve today's puzzle</a></p>
 
             <h2>Questions</h2>
             <div class="faq">
@@ -187,6 +189,7 @@
             <ul>
                 <li><a href="play-chess-against-computer.html">Against the computer</a></li>
                 <li><a href="chess-puzzles.html">Puzzles</a></li>
+                <li><a href="daily-chess-puzzle.html">Puzzle of the day</a></li>
             </ul>
         </div>
         <div>

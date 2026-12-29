@@ -28,3 +28,9 @@ export function puzzleOf(year, date) {
     const [y, m, d] = date.split('-').map(Number);
     return year.puzzles[Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86_400_000)];
 }
+
+/** Where a ?daily= link to the puzzles page goes now, or null. The app has been sharing those since 15.6.0. */
+export function dailyRedirect(search, lang) {
+    if (!new URLSearchParams(search).has('daily')) return null;
+    return (lang === 'es' ? '/es/puzle-del-dia' : '/daily-chess-puzzle') + search;
+}

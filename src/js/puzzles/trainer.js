@@ -54,3 +54,14 @@ export function pickNext(band, rating, seenIds, currentId = null) {
     return byDistance.find((p) => !seenIds.has(p[0]) && p[0] !== currentId)
         ?? byDistance.find((p) => p[0] !== currentId) ?? byDistance[0];
 }
+
+/** The whole solution as text, numbered from the player's first move: "1.Rxh7+ Kxh7 2.Qxf7+". */
+export function solutionLine(record, san) {
+    const { chess, solution, playerColor } = startPuzzle(record);
+    return solution.map((uci, i) => {
+        const white = chess.turn() === 'w';
+        const number = Math.floor((i + (playerColor === 'w' ? 0 : 1)) / 2) + 1;
+        const prefix = white ? `${number}.` : i === 0 ? '1…' : '';
+        return prefix + san(play(chess, uci).san);
+    }).join(' ');
+}

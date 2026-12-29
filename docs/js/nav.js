@@ -9,6 +9,9 @@ if (store) {
     document.querySelectorAll('[data-ios][data-android]').forEach((a) => { a.href = a.dataset[store]; });
 }
 
+document.querySelector('[data-today]').textContent = new Date().toLocaleDateString(
+    document.documentElement.lang === 'es' ? 'es' : 'en-GB', { day: 'numeric', month: 'long' });
+
 const menu = document.querySelector('.site-menu');
 document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || !menu.open) return;

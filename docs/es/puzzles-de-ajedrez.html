@@ -70,6 +70,7 @@
                 <ul class="site-menu-main">
                     <li><a href="jugar-al-ajedrez-contra-la-maquina.html"><span>Jugar</span> <small>5 rivales</small></a></li>
                     <li><a href="puzzles-de-ajedrez.html" aria-current="page"><span>Puzles</span> <small>a tu nivel</small></a></li>
+                    <li><a href="puzle-del-dia.html"><span>Puzle del día</span> <small data-today></small></a></li>
                     <li><a href="aprender-ajedrez-desde-cero.html"><span>Aprender</span> <small>8 guías</small></a></li>
                     <li><a href="app-de-ajedrez.html"><span>La app</span></a></li>
                 </ul>
@@ -104,11 +105,11 @@
             <h1 class="app-title">Puzles de ajedrez</h1>
             <span class="pz-rating"><strong id="pz-rating">1200</strong><small>tu rating</small></span>
         </div>
-        <div class="pz-tabs" role="tablist" aria-label="Modo">
-            <button type="button" role="tab" id="pz-tab-train" aria-selected="true" aria-controls="pz-panel">Entrenar</button>
-            <button type="button" role="tab" id="pz-tab-daily" aria-selected="false" aria-controls="pz-panel" tabindex="-1">Puzle del día</button>
-        </div>
-        <div id="pz-panel" role="tabpanel" aria-labelledby="pz-tab-train" class="pz-panel">
+        <nav class="pz-tabs" aria-label="Puzles">
+            <a href="puzzles-de-ajedrez.html" aria-current="page">Entrenar</a>
+            <a href="puzle-del-dia.html">Puzle del día</a>
+        </nav>
+        <div class="pz-panel">
             <p id="pz-feedback" class="pz-feedback" aria-live="polite"></p>
             <div class="pz-controls">
                 <button type="button" id="pz-hint" class="pz-btn hint">Pista</button>
@@ -143,6 +144,7 @@
 
             <h2>El puzle del día</h2>
             <p>Cada día hay un puzle, el mismo para todos, aquí y en la app, elegido entre posiciones de entre 1200 y 1600 de rating. No cambia tu rating: es un hábito diario corto.</p>
+            <p><a href="puzle-del-dia.html">Resolver el puzle de hoy</a></p>
 
             <h2>Preguntas</h2>
             <div class="faq">
@@ -186,6 +188,7 @@
             <ul>
                 <li><a href="jugar-al-ajedrez-contra-la-maquina.html">Contra la máquina</a></li>
                 <li><a href="puzzles-de-ajedrez.html">Puzles</a></li>
+                <li><a href="puzle-del-dia.html">Puzle del día</a></li>
             </ul>
         </div>
         <div>

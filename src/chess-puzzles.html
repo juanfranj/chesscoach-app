@@ -29,11 +29,11 @@
             <h1 class="app-title" data-en="Chess puzzles" data-es="Puzles de ajedrez">Chess puzzles</h1>
             <span class="pz-rating"><strong id="pz-rating">1200</strong><small data-en="your rating" data-es="tu rating">your rating</small></span>
         </div>
-        <div class="pz-tabs" role="tablist" aria-label="Mode" data-en-label="Mode" data-es-label="Modo">
-            <button type="button" role="tab" id="pz-tab-train" aria-selected="true" aria-controls="pz-panel" data-en="Train" data-es="Entrenar">Train</button>
-            <button type="button" role="tab" id="pz-tab-daily" aria-selected="false" aria-controls="pz-panel" tabindex="-1" data-en="Puzzle of the day" data-es="Puzle del día">Puzzle of the day</button>
-        </div>
-        <div id="pz-panel" role="tabpanel" aria-labelledby="pz-tab-train" class="pz-panel">
+        <nav class="pz-tabs" aria-label="Puzzles" data-en-label="Puzzles" data-es-label="Puzles">
+            <a href="chess-puzzles.html" aria-current="page" data-en="Train" data-es="Entrenar">Train</a>
+            <a href="daily-chess-puzzle.html" data-en="Puzzle of the day" data-es="Puzle del día">Puzzle of the day</a>
+        </nav>
+        <div class="pz-panel">
             <p id="pz-feedback" class="pz-feedback" aria-live="polite"></p>
             <div class="pz-controls">
                 <button type="button" id="pz-hint" class="pz-btn hint" data-en="Hint" data-es="Pista">Hint</button>
@@ -68,6 +68,7 @@
 
             <h2 data-en="The puzzle of the day" data-es="El puzle del día">The puzzle of the day</h2>
             <p data-en="Everyone gets the same puzzle each day, here and in the app, chosen from positions rated around 1200 to 1600. It does not change your rating: it is a short daily habit." data-es="Cada día hay un puzle, el mismo para todos, aquí y en la app, elegido entre posiciones de entre 1200 y 1600 de rating. No cambia tu rating: es un hábito diario corto.">Everyone gets the same puzzle each day.</p>
+            <p><a href="daily-chess-puzzle.html" data-en="Solve today's puzzle" data-es="Resolver el puzle de hoy">Solve today's puzzle</a></p>
 
             <h2 data-en="Questions" data-es="Preguntas">Questions</h2>
             <div class="faq">

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="JuanfranDevs">
+    <meta name="theme-color" content="#080D1A">
+<!--INCLUDE:head-->
+    <link rel="stylesheet" href="css/board.css">
+    <link rel="stylesheet" href="css/play.css">
+</head>
+<body data-page="daily">
+<!--INCLUDE:nav-->
+
+<main id="content">
+
+<section class="app-stage">
+    <div class="app-board-col"><div id="dp-board"></div></div>
+
+    <aside class="app-panel">
+        <div class="dp-head">
+            <h1 data-en="Daily chess puzzle" data-es="Puzle de ajedrez del día">Daily chess puzzle</h1>
+            <p id="dp-date"></p>
+        </div>
+        <div id="dp-play" class="dp-play">
+            <div class="app-card dp-turn">
+                <svg viewBox="0 0 50 50" aria-hidden="true"><use id="dp-turn-piece" href="/images/pieces/staunty.svg#p-wk"></use></svg>
+                <p aria-live="polite"><strong id="dp-turn"></strong><span id="dp-say"></span></p>
+            </div>
+            <div class="dp-controls">
+                <button type="button" id="dp-hint" class="pz-btn" data-en="Hint" data-es="Pista">Hint</button>
+                <button type="button" id="dp-solution" class="pz-btn" data-en="See the solution" data-es="Ver solución">See the solution</button>
+            </div>
+            <p class="dp-more"><span data-en="Want more?" data-es="¿Te sabe a poco?">Want more?</span> <a href="chess-puzzles.html" data-en="Train with more puzzles" data-es="Entrena con más puzles">Train with more puzzles</a></p>
+        </div>
+        <div id="dp-end" class="app-card dp-end" hidden>
+            <div class="dp-end-head">
+                <img id="dp-end-img" src="media/coach/coach-cheer.webp" alt="" width="76" height="76">
+                <div aria-live="polite"><h2 id="dp-end-title"></h2><p id="dp-end-theme"></p></div>
+            </div>
+            <p id="dp-end-line" class="dp-line"></p>
+            <button type="button" id="dp-share" class="pz-btn primary"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg><span data-en="Share my result" data-es="Compartir mi resultado">Share my result</span></button>
+            <p id="dp-shared" role="status"></p>
+            <textarea id="dp-manual" rows="4" readonly hidden aria-labelledby="dp-shared"></textarea>
+            <button type="button" id="dp-retry" class="pz-btn primary" data-en="Try it yourself" data-es="Intentarlo">Try it yourself</button>
+            <a href="chess-puzzles.html" class="pz-btn" data-en="More puzzles" data-es="Más puzles">More puzzles</a>
+        </div>
+        <div id="dp-after" class="dp-play" hidden>
+            <div class="dp-app">
+                <p><strong data-en="Keep going in the app" data-es="Sigue en la app">Keep going in the app</strong><span data-en="Streak, Storm and more than 35,000 puzzles. Free and with no ads." data-es="Racha, Tormenta y más de 35.000 puzles. Gratis y sin anuncios.">Streak, Storm and more than 35,000 puzzles. Free and with no ads.</span></p>
+                <a href="chess-coach-app.html" data-ios="{{APPSTORE:solved}}" data-android="{{PLAY:solved}}" data-en="Download the app" data-es="Descargar la app">Download the app</a>
+            </div>
+            <p class="dp-more"><span data-en="We are also on" data-es="También estamos en">We are also on</span> <a href="https://www.instagram.com/chesscoachapp/" target="_blank" rel="noopener">Instagram</a>.</p>
+        </div>
+        <p id="dp-today" class="dp-more" hidden><a href="daily-chess-puzzle.html" data-en="See today's puzzle" data-es="Ver el puzle de hoy">See today's puzzle</a></p>
+    </aside>
+</section>
+
+<section class="app-about">
+    <div class="dp-facts">
+        <div><h2 data-en="One a day, the same for everyone" data-es="Uno al día, el mismo para todos">One a day, the same for everyone</h2><p data-en="Today's puzzle is the same here and in the app, so you can compare it with anyone. Tomorrow, another one." data-es="El puzle de hoy es el mismo aquí y en la app, así que puedes compararlo con quien quieras. Mañana, otro.">Today's puzzle is the same here and in the app, so you can compare it with anyone. Tomorrow, another one.</p></div>
+        <div><h2 data-en="No account, no rush" data-es="Sin cuenta y sin prisa">No account, no rush</h2><p data-en="You can try again if you miss. It does not change your puzzle rating." data-es="Puedes volver a intentarlo si fallas. No cambia tu rating de puzles.">You can try again if you miss. It does not change your puzzle rating.</p></div>
+        <div><h2 data-en="From real games" data-es="De partidas reales">From real games</h2><p data-en="It comes from the Lichess puzzle database, which is in the public domain, rated between 1200 and 1600." data-es="Sale de la base de puzles de Lichess, que es de dominio público, entre 1200 y 1600 de dificultad.">It comes from the Lichess puzzle database, which is in the public domain, rated between 1200 and 1600.</p></div>
+    </div>
+</section>
+
+</main>
+
+<!--INCLUDE:footer-->
+
+<script type="module" src="/js/puzzles/daily-page.js"></script>
+</body>
+</html>

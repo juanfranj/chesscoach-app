@@ -142,6 +142,15 @@ META = {
                'Puzles de ajedrez gratis en el navegador y sin registro: un rating que se adapta a ti, el puzle '
                'del día y partidas reales de principiante a maestro.'),
     },
+    'daily': {
+        'slug': {'en': 'daily-chess-puzzle', 'es': 'puzle-del-dia'},
+        'en': ('Daily chess puzzle: one a day, free | Chess Coach',
+               'A new chess puzzle every day, the same one for everyone. Solve it in your browser, without an account, '
+               'and share your result.'),
+        'es': ('Puzle de ajedrez del día, gratis | Chess Coach',
+               'Un puzle de ajedrez nuevo cada día, el mismo para todos. Resuélvelo en el navegador, sin cuenta, y '
+               'comparte tu resultado.'),
+    },
     'chess-bots': {
         'slug': {'es': 'jugar-contra-bots-de-ajedrez'},
         'en': ('Chess bots to play against, beginner to grandmaster | Chess Coach',
@@ -448,7 +457,7 @@ def tag_play_links(text, page, lang):
 # The four entries of the site menu, in order, and the pages each one covers.
 NAV = [
     ('play', 'play-chess-against-computer.html', ['play']),
-    ('puzzles', 'chess-puzzles.html', ['puzzles']),
+    ('puzzles', 'chess-puzzles.html', ['puzzles', 'daily']),
     ('learn', 'learn-chess.html', ['learn-chess', 'ai-chess-coach', 'chess-opening-trainer', 'chess-pawn-structures',
                                    'essential-chess-endgames', 'how-to-calculate-in-chess', 'woodpecker-method',
                                    'chess-bots']),
@@ -518,7 +527,7 @@ def rating(lang):
 
 
 # Pages where Safari's App Store banner would push the board down.
-NO_APP_BANNER = ('play', 'puzzles')
+NO_APP_BANNER = ('play', 'puzzles', 'daily')
 
 
 def faq_schema(text):

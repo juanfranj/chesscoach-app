@@ -151,7 +151,7 @@ def check_script_paths():
 
 def check_module_scripts():
     """The interactive pages exist in both languages and load their modules from the root."""
-    for page in ('puzzles', 'play'):
+    for page in ('puzzles', 'daily', 'play'):
         if page not in build.META:
             continue
         for lang in ('en', 'es'):

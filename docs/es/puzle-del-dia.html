@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzle de ajedrez del día, gratis | Chess Coach</title>
+    <meta name="description" content="Un puzle de ajedrez nuevo cada día, el mismo para todos. Resuélvelo en el navegador, sin cuenta, y comparte tu resultado.">
+    <link rel="canonical" href="https://chesscoach-app.com/es/puzle-del-dia.html">
+    <link rel="alternate" hreflang="en" href="https://chesscoach-app.com/daily-chess-puzzle.html">
+    <link rel="alternate" hreflang="es" href="https://chesscoach-app.com/es/puzle-del-dia.html">
+    <link rel="alternate" hreflang="x-default" href="https://chesscoach-app.com/daily-chess-puzzle.html">
+    <meta property="og:site_name" content="Chess Coach">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Puzle de ajedrez del día, gratis | Chess Coach">
+    <meta property="og:description" content="Un puzle de ajedrez nuevo cada día, el mismo para todos. Resuélvelo en el navegador, sin cuenta, y comparte tu resultado.">
+    <meta property="og:url" content="https://chesscoach-app.com/es/puzle-del-dia.html">
+    <meta property="og:image" content="https://chesscoach-app.com/images/og-card-v2.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Puzle de ajedrez del día, gratis | Chess Coach">
+    <meta name="twitter:description" content="Un puzle de ajedrez nuevo cada día, el mismo para todos. Resuélvelo en el navegador, sin cuenta, y comparte tu resultado.">
+    <meta name="twitter:image" content="https://chesscoach-app.com/images/og-card-v2.jpg">
+    <meta property="og:locale:alternate" content="en_GB">
+    <meta name="author" content="JuanfranDevs">
+    <meta name="theme-color" content="#080D1A">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Lato:wght@400;700&amp;family=JetBrains+Mono:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/webp" href="../images/app/icon.webp">
+    <link rel="apple-touch-icon" href="../app_icon_chesscoach.png">
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/utilities.css">
+    <link rel="stylesheet" href="../css/landing.css">
+    <link rel="stylesheet" href="../css/guide.css">
+
+    <link rel="stylesheet" href="../css/board.css">
+    <link rel="stylesheet" href="../css/play.css">
+    <link rel="stylesheet" href="../css/nav.css">
+</head>
+<body data-page="daily">
+<a class="skip-link" href="#content">Saltar al contenido</a>
+
+<header class="site-nav">
+    <a href="./" class="site-nav-logo" aria-label="Chess Coach, portada">
+        <img src="../images/app/icon.webp" alt="" width="30" height="30">
+        <span class="brand-name"><span class="brand-chess">Chess</span> <span class="brand-coach">Coach</span></span>
+    </a>
+    <nav class="site-nav-links" aria-label="Principal">
+        <a href="jugar-al-ajedrez-contra-la-maquina.html">Jugar</a>
+        <a href="puzzles-de-ajedrez.html" aria-current="true">Puzles</a>
+        <a href="aprender-ajedrez-desde-cero.html">Aprender</a>
+        <a href="app-de-ajedrez.html">La app</a>
+    </nav>
+    <div class="site-nav-end">
+        <a href="app-de-ajedrez.html" class="site-nav-cta" data-ios="https://apps.apple.com/app/apple-store/id6790447113?pt=129140502&amp;ct=web_daily_es_nav&amp;mt=8" data-android="https://play.google.com/store/apps/details?id=com.app.cheescoach&amp;referrer=utm_source%3Dchesscoach-app.com%26utm_medium%3Dwebsite%26utm_campaign%3Dweb_daily_es%26utm_content%3Dnav">Descargar</a>
+        <div class="lang-toggle" role="group" aria-label="Idioma"><a href="../daily-chess-puzzle.html" hreflang="en" lang="en" data-lang-link="en">EN</a><a href="puzle-del-dia.html" hreflang="es" lang="es" data-lang-link="es" class="active" aria-current="page">ES</a></div>
+        <!-- <details> so that the menu opens without JavaScript; js/nav.js only adds Escape and closing. -->
+        <details class="site-menu">
+            <summary aria-label="Menú">
+                <svg class="site-menu-open" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <svg class="site-menu-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+            </summary>
+            <nav class="site-menu-panel" aria-label="Menú">
+                <ul class="site-menu-main">
+                    <li><a href="jugar-al-ajedrez-contra-la-maquina.html"><span>Jugar</span> <small>5 rivales</small></a></li>
+                    <li><a href="puzzles-de-ajedrez.html" aria-current="true"><span>Puzles</span> <small>a tu nivel</small></a></li>
+                    <li><a href="puzle-del-dia.html"><span>Puzle del día</span> <small data-today></small></a></li>
+                    <li><a href="aprender-ajedrez-desde-cero.html"><span>Aprender</span> <small>8 guías</small></a></li>
+                    <li><a href="app-de-ajedrez.html"><span>La app</span></a></li>
+                </ul>
+                <ul class="site-menu-more">
+                    <li><a href="https://www.instagram.com/chesscoachapp/" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="mailto:juanfrandevs@gmail.com">Contacto</a></li>
+                </ul>
+                <div class="site-menu-foot">
+                    <div class="lang-links" role="group" aria-label="Idioma"><a href="../daily-chess-puzzle.html" hreflang="en" lang="en" data-lang-link="en">English</a><a href="puzle-del-dia.html" hreflang="es" lang="es" data-lang-link="es" class="active" aria-current="page">Español</a></div>
+                    <a href="app-de-ajedrez.html" class="site-menu-cta" data-ios="https://apps.apple.com/app/apple-store/id6790447113?pt=129140502&amp;ct=web_daily_es_nav&amp;mt=8" data-android="https://play.google.com/store/apps/details?id=com.app.cheescoach&amp;referrer=utm_source%3Dchesscoach-app.com%26utm_medium%3Dwebsite%26utm_campaign%3Dweb_daily_es%26utm_content%3Dnav">Descargar la app</a>
+                </div>
+            </nav>
+        </details>
+    </div>
+</header>
+
+
+<main id="content">
+
+<section class="app-stage">
+    <div class="app-board-col"><div id="dp-board"></div></div>
+
+    <aside class="app-panel">
+        <div class="dp-head">
+            <h1>Puzle de ajedrez del día</h1>
+            <p id="dp-date"></p>
+        </div>
+        <div id="dp-play" class="dp-play">
+            <div class="app-card dp-turn">
+                <svg viewBox="0 0 50 50" aria-hidden="true"><use id="dp-turn-piece" href="/images/pieces/staunty.svg#p-wk"></use></svg>
+                <p aria-live="polite"><strong id="dp-turn"></strong><span id="dp-say"></span></p>
+            </div>
+            <div class="dp-controls">
+                <button type="button" id="dp-hint" class="pz-btn">Pista</button>
+                <button type="button" id="dp-solution" class="pz-btn">Ver solución</button>
+            </div>
+            <p class="dp-more"><span>¿Te sabe a poco?</span> <a href="puzzles-de-ajedrez.html">Entrena con más puzles</a></p>
+        </div>
+        <div id="dp-end" class="app-card dp-end" hidden>
+            <div class="dp-end-head">
+                <img id="dp-end-img" src="../media/coach/coach-cheer.webp" alt="" width="76" height="76">
+                <div aria-live="polite"><h2 id="dp-end-title"></h2><p id="dp-end-theme"></p></div>
+            </div>
+            <p id="dp-end-line" class="dp-line"></p>
+            <button type="button" id="dp-share" class="pz-btn primary"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg><span>Compartir mi resultado</span></button>
+            <p id="dp-shared" role="status"></p>
+            <textarea id="dp-manual" rows="4" readonly hidden aria-labelledby="dp-shared"></textarea>
+            <button type="button" id="dp-retry" class="pz-btn primary">Intentarlo</button>
+            <a href="puzzles-de-ajedrez.html" class="pz-btn">Más puzles</a>
+        </div>
+        <div id="dp-after" class="dp-play" hidden>
+            <div class="dp-app">
+                <p><strong>Sigue en la app</strong><span>Racha, Tormenta y más de 35.000 puzles. Gratis y sin anuncios.</span></p>
+                <a href="app-de-ajedrez.html" data-ios="https://apps.apple.com/app/apple-store/id6790447113?pt=129140502&amp;ct=web_daily_es_solved&amp;mt=8" data-android="https://play.google.com/store/apps/details?id=com.app.cheescoach&amp;referrer=utm_source%3Dchesscoach-app.com%26utm_medium%3Dwebsite%26utm_campaign%3Dweb_daily_es%26utm_content%3Dsolved">Descargar la app</a>
+            </div>
+            <p class="dp-more"><span>También estamos en</span> <a href="https://www.instagram.com/chesscoachapp/" target="_blank" rel="noopener">Instagram</a>.</p>
+        </div>
+        <p id="dp-today" class="dp-more" hidden><a href="puzle-del-dia.html">Ver el puzle de hoy</a></p>
+    </aside>
+</section>
+
+<section class="app-about">
+    <div class="dp-facts">
+        <div><h2>Uno al día, el mismo para todos</h2><p>El puzle de hoy es el mismo aquí y en la app, así que puedes compararlo con quien quieras. Mañana, otro.</p></div>
+        <div><h2>Sin cuenta y sin prisa</h2><p>Puedes volver a intentarlo si fallas. No cambia tu rating de puzles.</p></div>
+        <div><h2>De partidas reales</h2><p>Sale de la base de puzles de Lichess, que es de dominio público, entre 1200 y 1600 de dificultad.</p></div>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer-cols">
+        <div>
+            <h2>Jugar y resolver</h2>
+            <ul>
+                <li><a href="jugar-al-ajedrez-contra-la-maquina.html">Contra la máquina</a></li>
+                <li><a href="puzzles-de-ajedrez.html">Puzles</a></li>
+                <li><a href="puzle-del-dia.html">Puzle del día</a></li>
+            </ul>
+        </div>
+        <div>
+            <h2>Aprender</h2>
+            <ul>
+                <li><a href="aprender-ajedrez-desde-cero.html">Desde cero</a></li>
+                <li><a href="analizar-partidas-de-ajedrez.html">Analizar partidas</a></li>
+                <li><a href="entrenador-de-aperturas.html">Aperturas</a></li>
+                <li><a href="estructuras-de-peones.html">Estructuras de peones</a></li>
+                <li><a href="finales-de-ajedrez.html">Finales</a></li>
+                <li><a href="como-calcular-en-ajedrez.html">Cómo calcular</a></li>
+                <li><a href="metodo-pajaro-carpintero.html">Pájaro carpintero</a></li>
+                <li><a href="jugar-contra-bots-de-ajedrez.html">Bots de ajedrez</a></li>
+            </ul>
+        </div>
+        <div>
+            <h2>La app</h2>
+            <ul>
+                <li><a href="app-de-ajedrez.html">Qué hace y descargar</a></li>
+                <li><a href="api-setup.html">Configurar tu IA</a></li>
+                <li><a href="../open-source.html">Código abierto</a></li>
+                <li><a href="https://play.google.com/store/apps/details?id=com.app.cheescoach&amp;showAllReviews=true" target="_blank" rel="noopener">Opinar en Google Play</a></li>
+                <li><a href="https://apps.apple.com/app/id6790447113?action=write-review" target="_blank" rel="noopener">Opinar en la App Store</a></li>
+            </ul>
+        </div>
+        <div>
+            <h2>Chess Coach</h2>
+            <ul>
+                <li><a href="https://www.instagram.com/chesscoachapp/" target="_blank" rel="noopener">Instagram</a></li>
+                <li><a href="mailto:juanfrandevs@gmail.com">Contacto</a></li>
+                <li><a href="privacy-policy.html">Privacidad</a></li>
+                <li><a href="terms.html">Términos</a></li>
+                <li><a href="hu-chess-rules.html">Normas de HU Chess</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="site-footer-end">
+        <span>&copy; 2026 Chess Coach</span>
+        <span><span>Hecho por</span> JuanfranDevs</span>
+    </div>
+</footer>
+
+
+<script type="module" src="/js/puzzles/daily-page.js"></script>
+<script type="module" src="/js/nav.js"></script>
+<script>document.querySelectorAll("[data-lang-link]").forEach(function(a){var k=function(){try{localStorage.setItem("cheescoach-lang",a.getAttribute("data-lang-link"))}catch(e){}};a.addEventListener("click",k);a.addEventListener("auxclick",k)});</script>
+</body>
+</html>
