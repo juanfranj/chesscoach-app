@@ -21,7 +21,7 @@
         .policy-container {
             max-width: 820px;
             margin: 0 auto;
-            padding: calc(var(--space-24) + var(--space-8)) var(--space-6) var(--space-16);
+            padding: var(--space-16) var(--space-6);
         }
         .policy-container h1 { font-size: var(--text-4xl); margin-bottom: var(--space-4); }
         .policy-date { color: var(--text-muted); font-size: var(--text-sm); margin-bottom: var(--space-12); }
@@ -66,7 +66,9 @@
     </style>
 </head>
 <body>
-    <main class="policy-container">
+<!--INCLUDE:nav-->
+
+    <main class="policy-container" id="content">
         <h1>Open Source &amp; Corresponding Source</h1>
         <p class="policy-date">Chess Coach · last updated 2026-12-23</p>
 
@@ -280,5 +282,7 @@ SOFTWARE.</pre>
 
         <p style="margin-top: var(--space-12);"><a href="index.html">← Back to Chess Coach</a></p>
     </main>
+
+<!--INCLUDE:footer-->
 </body>
 </html>

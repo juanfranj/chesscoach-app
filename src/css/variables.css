@@ -174,7 +174,7 @@
 /* === Base === */
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 84px;  /* 69px navbar + 15px of air */
+    scroll-padding-top: 72px;  /* 56px header + 16px of air */
 }
 
 body {

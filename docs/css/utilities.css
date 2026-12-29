@@ -290,3 +290,10 @@
         animation: none;
     }
 }
+
+/* Long URLs, code and tables in the setup and legal pages must not widen the page on a phone. */
+main :is(p, li, code, a) { overflow-wrap: anywhere; }
+main td, main td * { overflow-wrap: normal; }
+@media (max-width: 640px) {
+    main table { display: block; max-width: 100%; overflow-x: auto; }
+}

@@ -40,27 +40,10 @@
 .h-link::after { content: '→'; transition: transform .2s ease; }
 .h-link:hover::after { transform: translateX(3px); }
 
-/* ---------- Navbar CTA ---------- */
-@media (min-width: 769px) and (max-width: 1240px) {
-    .navbar-links { gap: 1.1rem; }
-    .navbar-links a, .navbar-logo span { white-space: nowrap; }
-}
-@media (min-width: 769px) and (max-width: 1040px) {
-    .navbar-links li:nth-child(6), .navbar-links li:nth-child(7), .navbar-links li:nth-child(8) { display: none; }
-}
-@media (min-width: 769px) and (max-width: 960px) {
-    .navbar-links li:nth-child(5) { display: none; }
-}
-.navbar-links .h-nav-cta {
-    background: var(--brand); color: #fff; padding: .55rem 1rem; border-radius: 10px; font-weight: 800;
-    box-shadow: 0 3px 0 var(--brand-lip);
-}
-.navbar-links .h-nav-cta:hover { color: #fff; filter: brightness(1.08); }
-
 /* ============================================================
    HERO
    ============================================================ */
-.h-hero { position: relative; padding: clamp(6.5rem, 5rem + 6vw, 9rem) 0 clamp(3rem, 2rem + 4vw, 5.5rem); overflow: hidden; }
+.h-hero { position: relative; padding: clamp(3rem, 1.5rem + 6vw, 5.5rem) 0 clamp(3rem, 2rem + 4vw, 5.5rem); overflow: hidden; }
 .h-hero::before {
     content: ''; position: absolute; inset: -20% -10% auto; height: 120%; pointer-events: none; z-index: -1;
     background:

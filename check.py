@@ -7,7 +7,7 @@ import os
 import re
 import sys
 from html.parser import HTMLParser
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'docs')
@@ -55,8 +55,8 @@ def check_page(path, page, lang):
         fail(f'{rel}: missing')
         return
     html = open(path, encoding='utf-8').read()
-    for bad in ('data-en=', 'data-es=', '{{PLAY', '{{APPSTORE', '<!--INCLUDE', 'data-en-alt', 'data-es-alt', 'data-en-label', 'data-es-label',
-                'setLang(', 'applyLang',
+    for bad in ('data-en=', 'data-es=', '{{', '<!--INCLUDE', 'data-en-alt', 'data-es-alt', 'data-en-label', 'data-es-label',
+                'setLang(', 'applyLang', 'data-nav=',
                 'juanfranj.github.io/cheescoach', '<!--LANG-'):
         if bad in html:
             fail(f'{rel}: still contains {bad!r}')
@@ -91,6 +91,34 @@ def check_page(path, page, lang):
             target = os.path.join(target, 'index.html')
         if not os.path.exists(target):
             fail(f'{rel}: broken link {ref}')
+
+
+def check_chrome(path, page, lang):
+    """One header, one footer and one <main> on every page, the same ones everywhere."""
+    if not os.path.exists(path):
+        return
+    rel = os.path.relpath(path, OUT)
+    html = open(path, encoding='utf-8').read()
+    once = {'site header': '<header class="site-nav"', 'footer': '<footer class="site-footer"', '<main>': '<main',
+            'nav.css': 'css/nav.css"', 'nav.js': 'js/nav.js"', 'skip link': 'class="skip-link" href="#content"',
+            'id="content"': 'id="content"', 'download button': 'class="site-nav-cta"'}
+    for what, mark in once.items():
+        n = html.count(mark)
+        if n != 1:
+            fail(f'{rel}: {n} × {what}, expected 1')
+    for old in ('class="navbar', 'class="appbar', 'class="footer"', 'id="nav-links"', 'hamburger'):
+        if old in html:
+            fail(f'{rel}: old menu left behind ({old})')
+    nav = re.search(r'<nav class="site-nav-links".*?</nav>', html, re.S)
+    base = f'{SITE}/es/' if lang == 'es' else f'{SITE}/'
+    got = [urljoin(base, h) for h in re.findall(r'href="([^"]+)"', nav.group(0))] if nav else []
+    want = [urljoin(base, h) for h in build.nav_targets(lang)]
+    if got != want:
+        fail(f'{rel}: menu goes to {got}, expected {want}')
+    if build.nav_section(page) and not re.search(r'aria-current="(?:page|true)"', nav.group(0) if nav else ''):
+        fail(f'{rel}: the menu does not mark the current section')
+    if page in ENGLISH_ONLY and 'data-lang-link' in html:
+        fail(f'{rel}: offers a language it does not have')
 
 
 def check_script_paths():
@@ -132,6 +160,10 @@ def main():
         check_page(os.path.join(OUT, 'es', build.page_file(page, 'es')), page, 'es')
     for page in ENGLISH_ONLY:
         check_page(os.path.join(OUT, build.page_file(page)), page, 'en')
+    for page in build.META:
+        check_chrome(os.path.join(OUT, build.page_file(page)), page, 'en')
+        if page in BILINGUAL:
+            check_chrome(os.path.join(OUT, 'es', build.page_file(page, 'es')), page, 'es')
     check_script_paths()
     check_module_scripts()
     for extra in ('CNAME', 'robots.txt', 'sitemap.xml', '404.html', '.nojekyll'):

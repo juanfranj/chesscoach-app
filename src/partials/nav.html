@@ -1,28 +1,41 @@
 <a class="skip-link" href="#content" data-en="Skip to content" data-es="Saltar al contenido">Skip to content</a>
 
-<!-- ========== NAVBAR ========== -->
-<nav class="navbar" role="navigation" aria-label="Main navigation" data-en-label="Main navigation" data-es-label="Navegación principal">
-    <div class="navbar-inner">
-        <a href="index.html" class="navbar-logo">
-            <img src="images/app/icon.webp" alt="" width="36" height="36">
-            <span class="brand-name"><span class="brand-chess">Chess</span> <span class="brand-coach">Coach</span></span>
-        </a>
-
-        <ul class="navbar-links" id="nav-links">
-            <li><a href="play-chess-against-computer.html" data-en="Play" data-es="Jugar">Play</a></li>
-            <li><a href="chess-puzzles.html" data-en="Puzzles" data-es="Puzles">Puzzles</a></li>
-            <li><a href="ai-chess-coach.html" data-en="AI coach" data-es="Coach con IA">AI coach</a></li>
-            <li><a href="chess-opening-trainer.html" data-en="Openings" data-es="Aperturas">Openings</a></li>
-            <li><a href="essential-chess-endgames.html" data-en="Endgames" data-es="Finales">Endgames</a></li>
-            <li><a href="woodpecker-method.html" data-en="Woodpecker" data-es="Pájaro carpintero">Woodpecker</a></li>
-            <li><a href="index.html#download" data-en="Download" data-es="Descargar">Download</a></li>
-            <li>
-                <!--LANG-TOGGLE-->
-            </li>
-        </ul>
-
-        <button class="navbar-hamburger" id="hamburger" aria-controls="nav-links" aria-expanded="false" aria-label="Navigation menu" data-en-label="Navigation menu" data-es-label="Menú de navegación">
-            <span></span><span></span><span></span>
-        </button>
+<header class="site-nav">
+    <a href="index.html" class="site-nav-logo" aria-label="Chess Coach, home" data-en-label="Chess Coach, home" data-es-label="Chess Coach, portada">
+        <img src="images/app/icon.webp" alt="" width="30" height="30">
+        <span class="brand-name"><span class="brand-chess">Chess</span> <span class="brand-coach">Coach</span></span>
+    </a>
+    <nav class="site-nav-links" aria-label="Main" data-en-label="Main" data-es-label="Principal">
+        <a href="play-chess-against-computer.html" data-nav="play" data-en="Play" data-es="Jugar">Play</a>
+        <a href="chess-puzzles.html" data-nav="puzzles" data-en="Puzzles" data-es="Puzles">Puzzles</a>
+        <a href="learn-chess.html" data-nav="learn" data-en="Learn" data-es="Aprender">Learn</a>
+        <a href="index.html#download" data-nav="app" data-en="The app" data-es="La app">The app</a>
+    </nav>
+    <div class="site-nav-end">
+        <a href="index.html#download" class="site-nav-cta" data-en="Download" data-es="Descargar">Download</a>
+        <!--LANG-TOGGLE-->
+        <!-- <details> so that the menu opens without JavaScript; js/nav.js only adds Escape and closing. -->
+        <details class="site-menu">
+            <summary aria-label="Menu" data-en-label="Menu" data-es-label="Menú">
+                <svg class="site-menu-open" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <svg class="site-menu-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+            </summary>
+            <nav class="site-menu-panel" aria-label="Menu" data-en-label="Menu" data-es-label="Menú">
+                <ul class="site-menu-main">
+                    <li><a href="play-chess-against-computer.html" data-nav="play"><span data-en="Play" data-es="Jugar">Play</span> <small data-en="5 rivals" data-es="5 rivales">5 rivals</small></a></li>
+                    <li><a href="chess-puzzles.html" data-nav="puzzles"><span data-en="Puzzles" data-es="Puzles">Puzzles</span> <small data-en="at your level" data-es="a tu nivel">at your level</small></a></li>
+                    <li><a href="learn-chess.html" data-nav="learn"><span data-en="Learn" data-es="Aprender">Learn</span> <small data-en="8 guides" data-es="8 guías">8 guides</small></a></li>
+                    <li><a href="index.html#download" data-nav="app"><span data-en="The app" data-es="La app">The app</span></a></li>
+                </ul>
+                <ul class="site-menu-more">
+                    <li><a href="https://www.instagram.com/chesscoachapp/" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="mailto:juanfrandevs@gmail.com" data-en="Contact" data-es="Contacto">Contact</a></li>
+                </ul>
+                <div class="site-menu-foot">
+                    <!--LANG-LINKS-->
+                    <a href="index.html#download" class="site-menu-cta" data-en="Download the app" data-es="Descargar la app">Download the app</a>
+                </div>
+            </nav>
+        </details>
     </div>
-</nav>
+</header>

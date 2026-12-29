@@ -21,7 +21,7 @@
         .policy-container {
             max-width: 800px;
             margin: 0 auto;
-            padding: calc(var(--space-24) + var(--space-8)) var(--space-6) var(--space-16);
+            padding: var(--space-16) var(--space-6);
         }
         .policy-container h1 {
             font-size: var(--text-4xl);
@@ -124,25 +124,9 @@
 </head>
 <body class="chess-pattern-bg">
 
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="navbar-inner">
-            <a href="index.html" class="navbar-logo">
-                <img src="images/app/icon.webp" alt="Chess Coach" width="36" height="36">
-                <span class="brand-name"><span class="brand-chess">Chess</span> <span class="brand-coach">Coach</span></span>
-            </a>
-            <ul class="navbar-links" id="nav-links">
-                <li><a href="index.html" data-en="Home" data-es="Inicio">Home</a></li>
-                <li><a href="api-setup.html">API Setup</a></li>
-                <li>
-                    <!--LANG-TOGGLE-->
-                </li>
-            </ul>
-            <button class="navbar-hamburger" id="hamburger" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
+<!--INCLUDE:nav-->
+
+<main id="content">
 
     <!-- Content -->
     <div class="policy-container">
@@ -175,36 +159,15 @@
 
     </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-bottom">
-            <span>Chess Coach by <a href="https://github.com/juanfranj" target="_blank" rel="noopener noreferrer">JuanfranDevs</a></span>
-            <span>&copy; 2026</span>
-        </div>
-    </footer>
+</main>
+
+<!--INCLUDE:footer-->
 
     <script>
     (function() {
 
-        // Navbar scroll
-        var nav = document.querySelector('.navbar');
-        window.addEventListener('scroll', function() {
-            nav.classList.toggle('scrolled', window.scrollY > 50);
-        }, { passive: true });
-
-        // Hamburger
-        var hamburger = document.getElementById('hamburger');
-        var navLinks = document.getElementById('nav-links');
-        if (hamburger && navLinks) {
-            hamburger.addEventListener('click', function() {
-                var open = navLinks.classList.toggle('open');
-                hamburger.classList.toggle('open', open);
-                hamburger.setAttribute('aria-expanded', open);
-            });
-        }
-
         // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+        document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach(function(a) {
             a.addEventListener('click', function(e) {
                 var target = document.querySelector(this.getAttribute('href'));
                 if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }

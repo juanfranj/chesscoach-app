@@ -174,23 +174,62 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="css/nav.css">
 </head>
 <body class="chess-pattern-bg">
 
-    <!-- Top bar -->
-    <nav class="navbar">
-        <div class="navbar-inner">
-            <a href="api-setup.html" class="back-link" style="margin-bottom: 0;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                <span>Back to guides</span>
-            </a>
-            <div class="lang-toggle" role="group" aria-label="Language"><a href="deepseek-setup.html" hreflang="en" lang="en" data-lang-link="en" class="active" aria-current="page">EN</a><a href="es/deepseek-setup.html" hreflang="es" lang="es" data-lang-link="es">ES</a></div>
-        </div>
+<a class="skip-link" href="#content">Skip to content</a>
+
+<header class="site-nav">
+    <a href="./" class="site-nav-logo" aria-label="Chess Coach, home">
+        <img src="images/app/icon.webp" alt="" width="30" height="30">
+        <span class="brand-name"><span class="brand-chess">Chess</span> <span class="brand-coach">Coach</span></span>
+    </a>
+    <nav class="site-nav-links" aria-label="Main">
+        <a href="play-chess-against-computer.html">Play</a>
+        <a href="chess-puzzles.html">Puzzles</a>
+        <a href="learn-chess.html">Learn</a>
+        <a href="./#download">The app</a>
     </nav>
+    <div class="site-nav-end">
+        <a href="./#download" class="site-nav-cta">Download</a>
+        <div class="lang-toggle" role="group" aria-label="Language"><a href="deepseek-setup.html" hreflang="en" lang="en" data-lang-link="en" class="active" aria-current="page">EN</a><a href="es/deepseek-setup.html" hreflang="es" lang="es" data-lang-link="es">ES</a></div>
+        <!-- <details> so that the menu opens without JavaScript; js/nav.js only adds Escape and closing. -->
+        <details class="site-menu">
+            <summary aria-label="Menu">
+                <svg class="site-menu-open" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <svg class="site-menu-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+            </summary>
+            <nav class="site-menu-panel" aria-label="Menu">
+                <ul class="site-menu-main">
+                    <li><a href="play-chess-against-computer.html"><span>Play</span> <small>5 rivals</small></a></li>
+                    <li><a href="chess-puzzles.html"><span>Puzzles</span> <small>at your level</small></a></li>
+                    <li><a href="learn-chess.html"><span>Learn</span> <small>8 guides</small></a></li>
+                    <li><a href="./#download"><span>The app</span></a></li>
+                </ul>
+                <ul class="site-menu-more">
+                    <li><a href="https://www.instagram.com/chesscoachapp/" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="mailto:juanfrandevs@gmail.com">Contact</a></li>
+                </ul>
+                <div class="site-menu-foot">
+                    <div class="lang-links" role="group" aria-label="Language"><a href="deepseek-setup.html" hreflang="en" lang="en" data-lang-link="en" class="active" aria-current="page">English</a><a href="es/deepseek-setup.html" hreflang="es" lang="es" data-lang-link="es">Español</a></div>
+                    <a href="./#download" class="site-menu-cta">Download the app</a>
+                </div>
+            </nav>
+        </details>
+    </div>
+</header>
+
+
+<main id="content">
 
     <!-- Hero -->
-    <section class="section gradient-hero" style="padding-top: 8rem; padding-bottom: var(--space-12);">
+    <section class="section gradient-hero" style="padding-top: 3rem; padding-bottom: var(--space-12);">
         <div class="container container-md text-center">
+            <a href="api-setup.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                <span>Back to guides</span>
+            </a>
             <div class="hero-provider-icon reveal">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--deepseek-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
             </div>
@@ -408,19 +447,60 @@
 
     </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-bottom">
-            <span>Chess Coach — Your AI Chess Coach</span>
-            <a href="api-setup.html">All setup guides</a>
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer-cols">
+        <div>
+            <h2>Play and solve</h2>
+            <ul>
+                <li><a href="play-chess-against-computer.html">Against the computer</a></li>
+                <li><a href="chess-puzzles.html">Puzzles</a></li>
+            </ul>
         </div>
-    </footer>
+        <div>
+            <h2>Learn</h2>
+            <ul>
+                <li><a href="learn-chess.html">From scratch</a></li>
+                <li><a href="ai-chess-coach.html">Review your games</a></li>
+                <li><a href="chess-opening-trainer.html">Openings</a></li>
+                <li><a href="chess-pawn-structures.html">Pawn structures</a></li>
+                <li><a href="essential-chess-endgames.html">Endgames</a></li>
+                <li><a href="how-to-calculate-in-chess.html">How to calculate</a></li>
+                <li><a href="woodpecker-method.html">Woodpecker method</a></li>
+                <li><a href="chess-bots.html">Chess bots</a></li>
+            </ul>
+        </div>
+        <div>
+            <h2>The app</h2>
+            <ul>
+                <li><a href="./#download">What it does and download</a></li>
+                <li><a href="api-setup.html">Set up your AI</a></li>
+                <li><a href="open-source.html">Open source</a></li>
+                <li><a href="https://play.google.com/store/apps/details?id=com.app.cheescoach&amp;showAllReviews=true" target="_blank" rel="noopener">Review on Google Play</a></li>
+                <li><a href="https://apps.apple.com/app/id6790447113?action=write-review" target="_blank" rel="noopener">Review on the App Store</a></li>
+            </ul>
+        </div>
+        <div>
+            <h2>Chess Coach</h2>
+            <ul>
+                <li><a href="https://www.instagram.com/chesscoachapp/" target="_blank" rel="noopener">Instagram</a></li>
+                <li><a href="mailto:juanfrandevs@gmail.com">Contact</a></li>
+                <li><a href="privacy-policy.html">Privacy</a></li>
+                <li><a href="terms.html">Terms</a></li>
+                <li><a href="hu-chess-rules.html">HU Chess rules</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="site-footer-end">
+        <span>&copy; 2026 Chess Coach</span>
+        <span><span>Built by</span> JuanfranDevs</span>
+    </div>
+</footer>
+
 
     <script>
     (function() {
-
-        var navbar = document.querySelector('.navbar');
-        if (navbar) window.addEventListener('scroll', function() { navbar.classList.toggle('scrolled', window.scrollY > 20); });
 
         var reveals = document.querySelectorAll('.reveal');
         if (reveals.length && 'IntersectionObserver' in window) {
@@ -432,6 +512,7 @@
     })();
     </script>
 
+<script src="js/nav.js"></script>
 <script>document.querySelectorAll("[data-lang-link]").forEach(function(a){var k=function(){try{localStorage.setItem("cheescoach-lang",a.getAttribute("data-lang-link"))}catch(e){}};a.addEventListener("click",k);a.addEventListener("auxclick",k)});</script>
 </body>
 </html>

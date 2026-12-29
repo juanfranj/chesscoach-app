@@ -39,37 +39,51 @@
     <link rel="stylesheet" href="css/landing.css">
     <link rel="stylesheet" href="css/guide.css">
 
+    <link rel="stylesheet" href="css/nav.css">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How can I get better at calculation in chess?", "acceptedAnswer": {"@type": "Answer", "text": "Use a fixed method on every important move (candidates first, forcing moves first, check the opponent’s best reply), and train on positions where you have to commit to a move before you see the answer."}}, {"@type": "Question", "name": "How many moves ahead should I calculate?", "acceptedAnswer": {"@type": "Answer", "text": "As many as it takes to reach a quiet position, and no more. In forcing lines that can be many moves; in quiet positions, judging the position well matters more than depth."}}, {"@type": "Question", "name": "What are candidate moves?", "acceptedAnswer": {"@type": "Answer", "text": "The short list of moves worth calculating in a position. Choosing them well, and checking forcing moves first, saves you from calculating the wrong things."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
 
-<!-- ========== NAVBAR ========== -->
-<nav class="navbar" role="navigation" aria-label="Main navigation">
-    <div class="navbar-inner">
-        <a href="./" class="navbar-logo">
-            <img src="images/app/icon.webp" alt="" width="36" height="36">
-            <span class="brand-name"><span class="brand-chess">Chess</span> <span class="brand-coach">Coach</span></span>
-        </a>
-
-        <ul class="navbar-links" id="nav-links">
-            <li><a href="play-chess-against-computer.html">Play</a></li>
-            <li><a href="chess-puzzles.html">Puzzles</a></li>
-            <li><a href="ai-chess-coach.html">AI coach</a></li>
-            <li><a href="chess-opening-trainer.html">Openings</a></li>
-            <li><a href="essential-chess-endgames.html">Endgames</a></li>
-            <li><a href="woodpecker-method.html">Woodpecker</a></li>
-            <li><a href="./#download">Download</a></li>
-            <li>
-                <div class="lang-toggle" role="group" aria-label="Language"><a href="how-to-calculate-in-chess.html" hreflang="en" lang="en" data-lang-link="en" class="active" aria-current="page">EN</a><a href="es/como-calcular-en-ajedrez.html" hreflang="es" lang="es" data-lang-link="es">ES</a></div>
-            </li>
-        </ul>
-
-        <button class="navbar-hamburger" id="hamburger" aria-controls="nav-links" aria-expanded="false" aria-label="Navigation menu">
-            <span></span><span></span><span></span>
-        </button>
+<header class="site-nav">
+    <a href="./" class="site-nav-logo" aria-label="Chess Coach, home">
+        <img src="images/app/icon.webp" alt="" width="30" height="30">
+        <span class="brand-name"><span class="brand-chess">Chess</span> <span class="brand-coach">Coach</span></span>
+    </a>
+    <nav class="site-nav-links" aria-label="Main">
+        <a href="play-chess-against-computer.html">Play</a>
+        <a href="chess-puzzles.html">Puzzles</a>
+        <a href="learn-chess.html" aria-current="true">Learn</a>
+        <a href="./#download">The app</a>
+    </nav>
+    <div class="site-nav-end">
+        <a href="./#download" class="site-nav-cta">Download</a>
+        <div class="lang-toggle" role="group" aria-label="Language"><a href="how-to-calculate-in-chess.html" hreflang="en" lang="en" data-lang-link="en" class="active" aria-current="page">EN</a><a href="es/como-calcular-en-ajedrez.html" hreflang="es" lang="es" data-lang-link="es">ES</a></div>
+        <!-- <details> so that the menu opens without JavaScript; js/nav.js only adds Escape and closing. -->
+        <details class="site-menu">
+            <summary aria-label="Menu">
+                <svg class="site-menu-open" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <svg class="site-menu-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+            </summary>
+            <nav class="site-menu-panel" aria-label="Menu">
+                <ul class="site-menu-main">
+                    <li><a href="play-chess-against-computer.html"><span>Play</span> <small>5 rivals</small></a></li>
+                    <li><a href="chess-puzzles.html"><span>Puzzles</span> <small>at your level</small></a></li>
+                    <li><a href="learn-chess.html" aria-current="true"><span>Learn</span> <small>8 guides</small></a></li>
+                    <li><a href="./#download"><span>The app</span></a></li>
+                </ul>
+                <ul class="site-menu-more">
+                    <li><a href="https://www.instagram.com/chesscoachapp/" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a href="mailto:juanfrandevs@gmail.com">Contact</a></li>
+                </ul>
+                <div class="site-menu-foot">
+                    <div class="lang-links" role="group" aria-label="Language"><a href="how-to-calculate-in-chess.html" hreflang="en" lang="en" data-lang-link="en" class="active" aria-current="page">English</a><a href="es/como-calcular-en-ajedrez.html" hreflang="es" lang="es" data-lang-link="es">Español</a></div>
+                    <a href="./#download" class="site-menu-cta">Download the app</a>
+                </div>
+            </nav>
+        </details>
     </div>
-</nav>
+</header>
 
 
 <main id="content">
@@ -179,68 +193,57 @@
 
 </main>
 
-<footer class="footer">
-    <div class="footer-inner">
-        <div class="footer-brand">
-            <a href="./" class="navbar-logo">
-                <img src="images/app/icon.webp" alt="" width="36" height="36">
-                <span class="brand-name"><span class="brand-chess">Chess</span> <span class="brand-coach">Coach</span></span>
-            </a>
-            <p>A chess coach on your phone: an engine for the truth, AI for the reason.</p>
-        </div>
-
+<footer class="site-footer">
+    <div class="site-footer-cols">
         <div>
-            <h3 class="footer-heading">The app</h3>
-            <ul class="footer-links">
-                <li><a href="ai-chess-coach.html">AI coach</a></li>
-                <li><a href="chess-opening-trainer.html">Opening trainer</a></li>
-                <li><a href="essential-chess-endgames.html">Essential endgames</a></li>
+            <h2>Play and solve</h2>
+            <ul>
+                <li><a href="play-chess-against-computer.html">Against the computer</a></li>
+                <li><a href="chess-puzzles.html">Puzzles</a></li>
+            </ul>
+        </div>
+        <div>
+            <h2>Learn</h2>
+            <ul>
+                <li><a href="learn-chess.html">From scratch</a></li>
+                <li><a href="ai-chess-coach.html">Review your games</a></li>
+                <li><a href="chess-opening-trainer.html">Openings</a></li>
+                <li><a href="chess-pawn-structures.html">Pawn structures</a></li>
+                <li><a href="essential-chess-endgames.html">Endgames</a></li>
+                <li><a href="how-to-calculate-in-chess.html">How to calculate</a></li>
                 <li><a href="woodpecker-method.html">Woodpecker method</a></li>
                 <li><a href="chess-bots.html">Chess bots</a></li>
-                <li><a href="learn-chess.html">Learn chess</a></li>
-                <li><a href="chess-pawn-structures.html">Pawn structures</a></li>
-                <li><a href="how-to-calculate-in-chess.html">How to calculate</a></li>
-                <li><a href="./#training">Practice Lab</a></li>
-                <li><a href="./#courses">Courses</a></li>
-                <li><a href="play-chess-against-computer.html">Play in your browser</a></li>
-                <li><a href="chess-puzzles.html">Chess puzzles</a></li>
-                <li><a href="./#engines">Engines</a></li>
-                <li><a href="./#download">Download</a></li>
             </ul>
         </div>
-
         <div>
-            <h3 class="footer-heading">AI setup</h3>
-            <ul class="footer-links">
-                <li><a href="api-setup.html">Which provider</a></li>
-                <li><a href="openai-setup.html">OpenAI</a></li>
-                <li><a href="deepseek-setup.html">DeepSeek</a></li>
-                <li><a href="gemini-setup.html">Gemini</a></li>
-                <li><a href="claude-setup.html">Claude</a></li>
-                <li><a href="qwen-setup.html">Qwen</a></li>
-            </ul>
-        </div>
-
-        <div>
-            <h3 class="footer-heading">Project</h3>
-            <ul class="footer-links">
+            <h2>The app</h2>
+            <ul>
+                <li><a href="./#download">What it does and download</a></li>
+                <li><a href="api-setup.html">Set up your AI</a></li>
                 <li><a href="open-source.html">Open source</a></li>
-                <li><a href="privacy-policy.html">Privacy</a></li>
-                <li><a href="https://apps.apple.com/app/id6790447113?action=write-review" rel="noopener">Review on the App Store</a></li>
-                <li><a href="https://play.google.com/store/apps/details?id=com.app.cheescoach&amp;showAllReviews=true" rel="noopener">Review on Google Play</a></li>
+                <li><a href="https://play.google.com/store/apps/details?id=com.app.cheescoach&amp;showAllReviews=true" target="_blank" rel="noopener">Review on Google Play</a></li>
+                <li><a href="https://apps.apple.com/app/id6790447113?action=write-review" target="_blank" rel="noopener">Review on the App Store</a></li>
+            </ul>
+        </div>
+        <div>
+            <h2>Chess Coach</h2>
+            <ul>
+                <li><a href="https://www.instagram.com/chesscoachapp/" target="_blank" rel="noopener">Instagram</a></li>
                 <li><a href="mailto:juanfrandevs@gmail.com">Contact</a></li>
+                <li><a href="privacy-policy.html">Privacy</a></li>
+                <li><a href="terms.html">Terms</a></li>
+                <li><a href="hu-chess-rules.html">HU Chess rules</a></li>
             </ul>
         </div>
     </div>
-
-    <div class="footer-bottom">
-        <p>© 2026 Chess Coach</p>
-        <p><span>Built by</span> JuanfranDevs</p>
+    <div class="site-footer-end">
+        <span>&copy; 2026 Chess Coach</span>
+        <span><span>Built by</span> JuanfranDevs</span>
     </div>
 </footer>
 
 
-<script src="js/landing.js"></script>
+<script src="js/nav.js"></script>
 <script>document.querySelectorAll("[data-lang-link]").forEach(function(a){var k=function(){try{localStorage.setItem("cheescoach-lang",a.getAttribute("data-lang-link"))}catch(e){}};a.addEventListener("click",k);a.addEventListener("auxclick",k)});</script>
 </body>
 </html>

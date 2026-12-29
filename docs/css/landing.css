@@ -56,20 +56,6 @@
 }
 
 /* ============================================================
-   2. Navbar tweaks over components.css
-   ============================================================ */
-
-.navbar-logo span {
-    font-family: var(--font-display);
-    letter-spacing: -0.01em;
-}
-
-.navbar-links a {
-    font-family: var(--font-body);
-    letter-spacing: 0.01em;
-}
-
-/* ============================================================
    3. Hero — a position under judgement
    ============================================================ */
 
@@ -826,7 +812,7 @@
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--text-secondary);
 }
 
 .download-note {
@@ -866,23 +852,6 @@
 .rail::-webkit-scrollbar-thumb {
     background: var(--border-strong);
     border-radius: var(--radius-full);
-}
-
-/* ============================================================
-   14. Language toggle + footer touch-ups
-   ============================================================ */
-
-.lang-toggle button,
-.lang-toggle a {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-}
-
-.footer-heading {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
 }
 
 /* ============================================================
@@ -965,30 +934,6 @@
     .download-copy .lede { margin-inline: auto; }
     .download-copy .stores { justify-content: center; }
     .download-copy .download-note { text-align: center; }
-}
-
-/* Skip link: hidden until a keyboard lands on it, then it is the first thing
-   on the page. Without it the navbar's seven links come before the content on
-   every load. */
-.skip-link {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translate(-50%, -140%);
-    z-index: calc(var(--z-sticky) + 1);
-    background: var(--accent);
-    color: var(--text-inverse);
-    font-family: var(--font-body);
-    font-weight: 700;
-    font-size: var(--text-sm);
-    padding: 0.7rem 1.4rem;
-    border-radius: 0 0 var(--radius-md) var(--radius-md);
-    transition: transform var(--transition);
-}
-
-.skip-link:focus {
-    transform: translate(-50%, 0);
-    color: var(--text-inverse);
 }
 
 /* The rail is focusable so it can be scrolled from the keyboard. */

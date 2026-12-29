@@ -159,20 +159,17 @@
 </head>
 <body class="chess-pattern-bg">
 
-    <!-- Top bar -->
-    <nav class="navbar">
-        <div class="navbar-inner">
-            <a href="api-setup.html" class="back-link" style="margin-bottom: 0;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                <span data-en="Back to guides" data-es="Volver a las guías">Back to guides</span>
-            </a>
-            <!--LANG-TOGGLE-->
-        </div>
-    </nav>
+<!--INCLUDE:nav-->
+
+<main id="content">
 
     <!-- Hero -->
-    <section class="section gradient-hero" style="padding-top: 8rem; padding-bottom: var(--space-12);">
+    <section class="section gradient-hero" style="padding-top: 3rem; padding-bottom: var(--space-12);">
         <div class="container container-md text-center">
+            <a href="api-setup.html" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                <span data-en="Back to guides" data-es="Volver a las guías">Back to guides</span>
+            </a>
             <div class="hero-provider-icon reveal">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--qwen-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><path d="M12 7l4.5 2.5v5L12 17l-4.5-2.5v-5z"/></svg>
             </div>
@@ -364,19 +361,12 @@
 
     </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-bottom">
-            <span data-en="Chess Coach &mdash; Your AI Chess Coach" data-es="Chess Coach &mdash; Tu Entrenador de Ajedrez con IA">Chess Coach &mdash; Your AI Chess Coach</span>
-            <a href="api-setup.html" data-en="All setup guides" data-es="Todas las guías">All setup guides</a>
-        </div>
-    </footer>
+</main>
+
+<!--INCLUDE:footer-->
 
     <script>
     (function() {
-
-        var navbar = document.querySelector('.navbar');
-        if (navbar) window.addEventListener('scroll', function() { navbar.classList.toggle('scrolled', window.scrollY > 20); });
 
         var reveals = document.querySelectorAll('.reveal');
         if (reveals.length && 'IntersectionObserver' in window) {

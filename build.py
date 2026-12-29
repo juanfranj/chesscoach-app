@@ -395,13 +395,17 @@ def structured_data(lang):
     }
 
 
-def toggle(page, lang):
+def toggle(page, lang, css='lang-toggle', names=('EN', 'ES')):
+    if page in ENGLISH_ONLY:
+        return ''
+    names = dict(zip(('en', 'es'), names))
+
     def link(to):
         cur = ' class="active" aria-current="page"' if to == lang else ''
         return (f'<a href="{rel_link(page, lang, to)}" hreflang="{to}" lang="{to}" '
-                f'data-lang-link="{to}"{cur}>{to.upper()}</a>')
+                f'data-lang-link="{to}"{cur}>{names[to]}</a>')
     label = 'Idioma' if lang == 'es' else 'Language'
-    return f'<div class="lang-toggle" role="group" aria-label="{label}">{link("en")}{link("es")}</div>'
+    return f'<div class="{css}" role="group" aria-label="{label}">{link("en")}{link("es")}</div>'
 
 
 REMEMBER_CHOICE = (
@@ -428,6 +432,40 @@ def tag_play_links(text, page, lang):
     apple = (f'https://apps.apple.com/app/apple-store/id6790447113?pt={APP_STORE_PROVIDER}'
              f'&amp;ct={campaign}_hero&amp;mt=8')
     return text.replace(f'href="{APP_STORE_LINK}"', f'href="{apple}"')
+
+
+# The four entries of the site menu, in order, and the pages each one covers.
+NAV = [
+    ('play', 'play-chess-against-computer.html', ['play']),
+    ('puzzles', 'chess-puzzles.html', ['puzzles']),
+    ('learn', 'learn-chess.html', ['learn-chess', 'ai-chess-coach', 'chess-opening-trainer', 'chess-pawn-structures',
+                                   'essential-chess-endgames', 'how-to-calculate-in-chess', 'woodpecker-method',
+                                   'chess-bots']),
+    ('app', 'index.html#download', []),
+]
+
+
+def nav_section(page):
+    return next((key for key, _, pages in NAV if page in pages), None)
+
+
+def mark_section(text, page):
+    """data-nav="play" becomes aria-current on the pages of that section, and disappears elsewhere."""
+    current = nav_section(page)
+    own = {pages[0]: key for key, _, pages in NAV if pages}
+
+    def fix(m):
+        if m.group(1) != current:
+            return ''
+        return f' aria-current="{"page" if own.get(page) == current else "true"}"'
+    return re.sub(r'\s+data-nav="([a-z]+)"', fix, text)
+
+
+def nav_targets(lang):
+    """Where the menu goes, relative to the language's folder."""
+    links = ' '.join(f'href="{target}"' for _, target, _ in NAV)
+    links = rewrite_relative(links) if lang == 'es' else links
+    return re.findall(r'href="([^"]*)"', links.replace('"index.html', '"./'))
 
 
 def include_partials(text):
@@ -471,6 +509,10 @@ def build_page(page, lang):
     name = page_file(page)
     text = include_partials(open(os.path.join(SRC, name), encoding='utf-8').read())
     text = store_links(text, page, lang)
+    text = mark_section(text, page)
+    # The header and footer are on every page, and so are their styles and script.
+    text = text.replace('</head>', '    <link rel="stylesheet" href="css/nav.css">\n</head>', 1)
+    text = text.replace('</body>', '<script src="js/nav.js"></script>\n</body>', 1)
     text = translate(text, lang, name) if 'data-en=' in text else text
     text = re.sub(r'<html lang="[^"]*"', f'<html lang="{lang}"', text, count=1)
     # Drop the old head metadata; head_block writes a complete, consistent set.
@@ -484,7 +526,9 @@ def build_page(page, lang):
     text = re.sub(r'(<meta name="viewport"[^>]*>)', lambda m: m.group(1) + '\n    ' + head_block(page, lang), text, count=1)
     if '<!--LANG-TOGGLE-->' in text:
         text = text.replace('<!--LANG-TOGGLE-->', toggle(page, lang))
-        text = text.replace('</body>', REMEMBER_CHOICE + '\n</body>', 1)
+        text = text.replace('<!--LANG-LINKS-->', toggle(page, lang, 'lang-links', ('English', 'Español')))
+        if page in BILINGUAL:
+            text = text.replace('</body>', REMEMBER_CHOICE + '\n</body>', 1)
     text = text.replace('https://juanfranj.github.io/cheescoach/', SITE + '/')
     text = tag_play_links(text, page, lang)
     faq = faq_schema(text)

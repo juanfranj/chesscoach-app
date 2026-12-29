@@ -8,31 +8,6 @@
     window.__homeReady = true;
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // --- Navbar background once the hero is behind you ---
-    var navbar = document.querySelector('.navbar');
-    if (navbar) {
-        var onScroll = function () { navbar.classList.toggle('scrolled', window.scrollY > 24); };
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-    }
-
-    // --- Mobile menu ---
-    var hamburger = document.getElementById('hamburger');
-    var navLinks = document.getElementById('nav-links');
-    if (hamburger && navLinks) {
-        var setMenu = function (open) {
-            navLinks.classList.toggle('open', open);
-            hamburger.classList.toggle('open', open);
-            hamburger.setAttribute('aria-expanded', String(open));
-            document.body.style.overflow = open ? 'hidden' : '';
-        };
-        hamburger.addEventListener('click', function () { setMenu(!navLinks.classList.contains('open')); });
-        navLinks.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && navLinks.classList.contains('open')) { setMenu(false); hamburger.focus(); }
-        });
-    }
-
     var hasIO = 'IntersectionObserver' in window;
 
     // --- Reveal on scroll ---

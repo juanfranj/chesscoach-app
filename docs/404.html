@@ -13,8 +13,11 @@
     <link rel="stylesheet" href="/css/components.css">
     <style>
         body { min-height: 100vh; display: grid; place-items: center; padding: var(--space-6); text-align: center; }
+        .nf img { margin: 0 auto; }
         .nf h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 5vw, 2.6rem); margin: var(--space-5) 0 var(--space-3); }
         .nf p { color: var(--text-secondary); margin-bottom: var(--space-6); }
+        .nf .more { margin: var(--space-6) 0 0; }
+        .nf .more a { display: inline-block; padding: 10px 4px; }
         .nf .links { display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap; }
     </style>
 </head>
@@ -27,6 +30,8 @@
         <a class="btn btn-primary" href="/">Chess Coach</a>
         <a class="btn btn-outline" href="/es/" lang="es">Chess Coach en español</a>
     </div>
+    <p class="more"><a href="/play-chess-against-computer">Play</a> · <a href="/chess-puzzles">Puzzles</a> · <a href="/learn-chess">Learn</a> · <a href="/#download">The app</a></p>
+    <p class="more" lang="es"><a href="/es/jugar-al-ajedrez-contra-la-maquina">Jugar</a> · <a href="/es/puzzles-de-ajedrez">Puzles</a> · <a href="/es/aprender-ajedrez-desde-cero">Aprender</a> · <a href="/es/#download">La app</a></p>
 </main>
 </body>
 </html>

@@ -93,28 +93,12 @@
 </head>
 <body class="chess-pattern-bg">
 
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="navbar-inner">
-            <a href="index.html" class="navbar-logo">
-                <img src="images/app/icon.webp" alt="Chess Coach" width="36" height="36">
-                <span class="brand-name"><span class="brand-chess">Chess</span> <span class="brand-coach">Coach</span></span>
-            </a>
-            <ul class="navbar-links" id="nav-links">
-                <li><a href="index.html" data-en="Home" data-es="Inicio">Home</a></li>
-                <li><a href="api-setup.html" class="active">API Setup</a></li>
-                <li>
-                    <!--LANG-TOGGLE-->
-                </li>
-            </ul>
-            <button class="navbar-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
+<!--INCLUDE:nav-->
+
+<main id="content">
 
     <!-- Hero -->
-    <section class="section gradient-hero" style="padding-top: 10rem;">
+    <section class="section gradient-hero" style="padding-top: 5rem;">
         <div class="container text-center">
             <div class="section-label reveal">
                 <span data-en="Setup Guide" data-es="Guía de configuración">Setup Guide</span>
@@ -392,32 +376,12 @@
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-bottom">
-            <span data-en="Chess Coach &mdash; Your AI chess coach" data-es="Chess Coach &mdash; Tu entrenador de ajedrez con IA">Chess Coach &mdash; Your AI chess coach</span>
-            <span>&copy; 2026 JuanfranDevs</span>
-        </div>
-    </footer>
+</main>
+
+<!--INCLUDE:footer-->
 
     <script>
     (function() {
-
-        // Navbar scroll
-        var navbar = document.querySelector('.navbar');
-        if (navbar) {
-            window.addEventListener('scroll', function() {
-                navbar.classList.toggle('scrolled', window.scrollY > 20);
-            });
-        }
-
-        // Hamburger
-        window.toggleMenu = function() {
-            var links = document.getElementById('nav-links');
-            var hamburger = document.getElementById('hamburger');
-            if (links) links.classList.toggle('open');
-            if (hamburger) hamburger.classList.toggle('open');
-        };
 
         // Scroll reveal
         var reveals = document.querySelectorAll('.reveal');
