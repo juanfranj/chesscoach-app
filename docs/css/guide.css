@@ -71,6 +71,7 @@
 
 /* A real sequence: the steps of doing something, in order. */
 .steps {
+    display: block; /* components.css lays its own .steps out in columns */
     counter-reset: step;
     list-style: none;
     padding-left: 0 !important;

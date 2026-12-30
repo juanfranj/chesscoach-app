@@ -100,11 +100,11 @@ META = {
     'chess-opening-trainer': {
         'slug': {'es': 'entrenador-de-aperturas'},
         'en': ('Chess opening trainer app with spaced repetition | Chess Coach',
-               'Learn chess openings with spaced repetition, then play the same lines against Maia, a rival '
-               'that moves like a club player. The Italian Game is free.'),
+               'Learn chess openings with spaced repetition, fix the mistakes from your own games and play '
+               'your lines against Maia, a human-like rival. The Italian Game is free.'),
         'es': ('App para aprender aperturas de ajedrez con repetición espaciada',
-               'Aprende aperturas con repetición espaciada y juega esas líneas contra Maia, un rival que juega '
-               'como un jugador de club. La Italiana es gratis.'),
+               'Aprende aperturas con repetición espaciada, corrige los errores de tus partidas y juega tus '
+               'líneas contra Maia, que juega como una persona. La Italiana es gratis.'),
     },
     'woodpecker-method': {
         'slug': {'es': 'metodo-pajaro-carpintero'},

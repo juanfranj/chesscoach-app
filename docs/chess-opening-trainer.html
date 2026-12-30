@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chess opening trainer app with spaced repetition | Chess Coach</title>
-    <meta name="description" content="Learn chess openings with spaced repetition, then play the same lines against Maia, a rival that moves like a club player. The Italian Game is free.">
+    <meta name="description" content="Learn chess openings with spaced repetition, fix the mistakes from your own games and play your lines against Maia, a human-like rival. The Italian Game is free.">
     <link rel="canonical" href="https://chesscoach-app.com/chess-opening-trainer.html">
     <link rel="alternate" hreflang="en" href="https://chesscoach-app.com/chess-opening-trainer.html">
     <link rel="alternate" hreflang="es" href="https://chesscoach-app.com/es/entrenador-de-aperturas.html">
@@ -12,7 +12,7 @@
     <meta property="og:site_name" content="Chess Coach">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Chess opening trainer app with spaced repetition | Chess Coach">
-    <meta property="og:description" content="Learn chess openings with spaced repetition, then play the same lines against Maia, a rival that moves like a club player. The Italian Game is free.">
+    <meta property="og:description" content="Learn chess openings with spaced repetition, fix the mistakes from your own games and play your lines against Maia, a human-like rival. The Italian Game is free.">
     <meta property="og:url" content="https://chesscoach-app.com/chess-opening-trainer.html">
     <meta property="og:image" content="https://chesscoach-app.com/images/og-card-v2.jpg">
     <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
     <meta property="og:locale" content="en_GB">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Chess opening trainer app with spaced repetition | Chess Coach">
-    <meta name="twitter:description" content="Learn chess openings with spaced repetition, then play the same lines against Maia, a rival that moves like a club player. The Italian Game is free.">
+    <meta name="twitter:description" content="Learn chess openings with spaced repetition, fix the mistakes from your own games and play your lines against Maia, a human-like rival. The Italian Game is free.">
     <meta name="twitter:image" content="https://chesscoach-app.com/images/og-card-v2.jpg">
     <meta property="og:locale:alternate" content="es_ES">
     <script>(function(){var s=null;try{s=localStorage.getItem("cheescoach-lang")}catch(e){}var es="es/entrenador-de-aperturas.html",back=(document.referrer||"").split("#")[0]===new URL(es,location.href).href;if(s==="es"||(s===null&&!back&&/^es\b/i.test(navigator.language||""))){location.replace(es+location.search+location.hash)}})();</script>
@@ -42,7 +42,7 @@
 
     <link rel="stylesheet" href="css/nav.css">
     <script async src="https://cloud.umami.is/script.js" data-website-id="99c70a95-73ed-42e6-9b14-41df867ac222" data-domains="chesscoach-app.com"></script>
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the best way to learn chess openings?", "acceptedAnswer": {"@type": "Answer", "text": "Learn a small repertoire you will really play, understand the plans behind it, drill the moves with spaced repetition, and then play the lines in real games or against a human-like opponent. Knowing the moves without playing them is what makes lines fall apart at move eight."}}, {"@type": "Question", "name": "Which opening should a beginner learn?", "acceptedAnswer": {"@type": "Answer", "text": "The Italian Game is a good first opening with White: it develops quickly and teaches the ideas every opening shares. That is also why it is the free opening in Chess Coach."}}, {"@type": "Question", "name": "What is spaced repetition in chess?", "acceptedAnswer": {"@type": "Answer", "text": "A way of reviewing: each line comes back after a gap that grows when you remember it and shrinks when you do not, so your practice time goes to the lines you are about to forget."}}, {"@type": "Question", "name": "Does it work on iPhone and Android?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on iPhone, iPad and Android, and your repertoire follows you across devices when you sign in."}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the best way to learn chess openings?", "acceptedAnswer": {"@type": "Answer", "text": "Learn a small repertoire you will really play, understand the plans behind it, drill the moves with spaced repetition, and then play the lines in real games or against a human-like opponent. Knowing the moves without playing them is what makes lines fall apart at move eight."}}, {"@type": "Question", "name": "Which opening should a beginner learn?", "acceptedAnswer": {"@type": "Answer", "text": "The Italian Game is a good first opening with White: it develops quickly and teaches the ideas every opening shares. That is also why it is the free opening in Chess Coach."}}, {"@type": "Question", "name": "How many opening lines should I learn?", "acceptedAnswer": {"@type": "Answer", "text": "Start small: learn the replies you meet most often, which are the Essential lines, and add more only when opponents start leaving them. In the Italian with Black that is 8 lines, not 35."}}, {"@type": "Question", "name": "What is spaced repetition in chess?", "acceptedAnswer": {"@type": "Answer", "text": "A way of reviewing: each line comes back after a gap that grows when you remember it and shrinks when you do not, so your practice time goes to the lines you are about to forget."}}, {"@type": "Question", "name": "Does it work on iPhone and Android?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on iPhone, iPad and Android, and your repertoire follows you across devices when you sign in."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
@@ -112,7 +112,7 @@
 
             </div>
             <div class="guide-hero-shot">
-                <div class="phone"><img src="images/screens/opening-trainer.webp" alt="The Opening Trainer in Chess Coach: a repertoire of openings for White and for Black, each with a star rating and a due-for-review marker" width="840" height="1708"></div>
+                <div class="phone"><img src="images/screens/opening-today-en.webp" alt="The Opening Lab in Chess Coach: today's plan with 3 reviews, 1 mistake and 1 new line, and the week's streak" width="640" height="1302"></div>
             </div>
         </div>
     </div>
@@ -128,21 +128,39 @@
             <h2>How the trainer works</h2>
             <ol class="steps">
                 <li><strong>Build your repertoire.</strong> Choose the openings you actually play, as White and as Black.</li>
-                <li><strong>Play the moves, not the theory.</strong> The trainer sets up the position and you play your move on the board. If you do not know it, it shows you, and the line comes back sooner.</li>
-                <li><strong>Earn the stars.</strong> Each opening in your repertoire has three stars and a marker that tells you when it is due for review, so you always know what to practise today.</li>
-                <li><strong>Then play it for real.</strong> In the Opening Lab you play the same line against Maia and carry it into the middlegame. You choose the level: each one plays like a human of that rating.</li>
+                <li><strong>Learn the line, then practise it.</strong> First an arrow shows you each move and you play it on the board. Then you play the line again from memory. Tap “Why?” on any move and the coach explains it.</li>
+                <li><strong>Review it when it is due.</strong> A review is one pass with no arrows, and whatever you miss comes back at the end. Know the line and it returns after 1, 3, 7, 16, 35 and 90 days. Miss too much and it is back tomorrow.</li>
+                <li><strong>Then play it for real.</strong> In the Opening Lab you play the same line against Maia and carry it into the middlegame. You choose from eight levels, each trained on games by players of a different strength.</li>
             </ol>
+            <p>You do not have to plan any of this. Each day the app puts together what is due: your reviews, the mistakes that come back and a new line.</p>
 
             <figure class="inline-shot">
-                <div class="phone"><img src="images/screens/opening-drill.webp" alt="A training position in the Giuoco Piano, with a green arrow showing the move to play and the candidate moves listed below" width="840" height="1708" loading="lazy"></div>
-                <figcaption>A position from the Italian Game. You play the move on the board; the trainer keeps track of how well you know it.</figcaption>
+                <div class="phone"><img src="images/screens/app-openings-en.webp" alt="Reviewing the Two Knights Defense: the first moves are done and the next one is hidden, with no arrow on the board" width="640" height="1428" loading="lazy"></div>
+                <figcaption>A review of the Two Knights Defense. No arrows: you play the next move from memory.</figcaption>
+            </figure>
+
+            <h2>Your opening mistakes, from your own games</h2>
+            <p>A good place to start is what you already get wrong. Chess Coach looks at the first 12 moves of your games, the ones you play in the app and the ones you import with your Lichess or Chess.com username, finds where you went wrong and sets up that position for you to solve. Any good move counts, not only the engine's first choice.</p>
+
+            <figure class="inline-shot">
+                <div class="phone"><img src="images/screens/opening-mistakes-en.webp" alt="Your opening mistakes: five mistakes to solve from the player's own games, grouped by opening, with the position and the move played" width="640" height="1302" loading="lazy"></div>
+                <figcaption>Each mistake shows the game it came from and the move you played. Miss it again and it comes back tomorrow.</figcaption>
+            </figure>
+
+            <h2>How many lines you really need</h2>
+            <p>Nobody needs every variation. In the Italian, the Sicilian, the French and, with White, the Ruy Lopez, you choose how much to study: Essential, Intermediate or Complete. Each level adds replies that opponents play less often, and you can switch without losing your progress.</p>
+            <p>In those openings, once you have started a line, the trainer also tells you which reply you are missing. It compares your lines with real Lichess games between players around your level and shows you the common move you have no answer to yet.</p>
+
+            <figure class="inline-shot">
+                <div class="phone"><img src="images/screens/opening-italian-en.webp" alt="The Italian Game with Black: a choice of 8, 19 or 35 lines, a missing reply to 4.Nc3 and the state of each line" width="640" height="1302" loading="lazy"></div>
+                <figcaption>The Italian with Black. One in seven opponents at this level plays 4.Nc3, and there is no answer to it yet.</figcaption>
             </figure>
 
             <h2>Why practise against Maia</h2>
             <p>A normal engine answers your opening with the best move every time, which is not what happens at your club. Maia was trained to predict the moves real players make at a given rating, so it plays the replies you will actually face, including the mistakes you should know how to punish.</p>
 
             <h2>What is free</h2>
-            <p>The Italian Game is free, in full and from both sides, so you can try the whole cycle before deciding. Every other opening, in the trainer and in the Opening Lab, is Premium.</p>
+            <p>The Italian Game is free, in full and from both sides, so you can try the whole cycle before deciding. Solving your own opening mistakes is free too, with no limit. Every other opening, in the trainer and in the Opening Lab, is Premium: one payment, no subscription. The coach’s explanations use credits.</p>
 
             <h2>Questions</h2>
             <div class="faq">
@@ -153,6 +171,10 @@
                 <details class="faq-item">
                     <summary>Which opening should a beginner learn?</summary>
                     <div>The Italian Game is a good first opening with White: it develops quickly and teaches the ideas every opening shares. That is also why it is the free opening in Chess Coach.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>How many opening lines should I learn?</summary>
+                    <div>Start small: learn the replies you meet most often, which are the Essential lines, and add more only when opponents start leaving them. In the Italian with Black that is 8 lines, not 35.</div>
                 </details>
                 <details class="faq-item">
                     <summary>What is spaced repetition in chess?</summary>
